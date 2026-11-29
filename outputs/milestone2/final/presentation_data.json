@@ -1010,8 +1010,8 @@
       "movie_graph_nodes_sha256": "27a858d566394ef7ae5b07d0188e33ae585f1234f6c9ac22201252ca9ae8fc65",
       "movie_graph_edges_sha256": "038af3cccc0e2845989e7fe16299977642c5a8afd0e850243f6e8a3d7776101d"
     },
-    "graph_edges_sha256": "038af3cccc0e2845989e7fe16299977642c5a8afd0e850243f6e8a3d7776101d",
-    "graph_nodes_sha256": "27a858d566394ef7ae5b07d0188e33ae585f1234f6c9ac22201252ca9ae8fc65",
+    "graph_edges_sha256": "f1704a72cecd4e37ea1837b163def165fd30b3d191d1909888843c21ec10c6e6",
+    "graph_nodes_sha256": "4d07c7b3a1a3bbda319cda317430a211624d0feaaeb928fd9c1a4f282f365559",
     "packages": {
       "numpy": "2.5.4",
       "scipy": "1.18.1",
@@ -1019,8 +1019,9 @@
       "networkx": "3.7",
       "gensim": "4.4.0"
     },
-    "code_sha256": "ff1217e575bc11e8f587a93595ef4a2df7681c936c0483f300b8529cef771ca9",
-    "per_user_sha256": "a2443ef3c16a7123121c2fa64d705318de0eb926fd5d5eecb117a1a3a15206f3"
+    "code_sha256": "416bd88ec507b180344ca35d4034663041f3b9936248f92545bf3ea56815a01b",
+    "per_user_sha256": "782d2c374ec83e7b4ea03d8e28c406b8aac7ec5d0936c091850eb67cadb325d5",
+    "hash_policy": "SHA256 of text with CRLF normalized to LF"
   },
   "lock": {
     "created_utc": "2026-11-29T06:27:14.111186+00:00",
@@ -1051,8 +1052,8 @@
       "workers": 1,
       "negative": 5
     },
-    "code_sha256": "ff1217e575bc11e8f587a93595ef4a2df7681c936c0483f300b8529cef771ca9",
-    "validation_per_user_sha256": "b6288f16ea3d87085fb6a05a6b4397b1d281892e15910a9b9fa4565581ca438e",
+    "code_sha256": "416bd88ec507b180344ca35d4034663041f3b9936248f92545bf3ea56815a01b",
+    "validation_per_user_sha256": "9c16dbbf3b296938cb3a0d527f26624f4cdf4f7d705acedb89895802c90e5d4b",
     "methods": [
       "popularity",
       "item_cosine",
@@ -1066,6 +1067,13 @@
       "full_pre_cutoff"
     ],
     "graph_neighbors": 20,
-    "min_shared_users": 3
+    "min_shared_users": 3,
+    "hash_policy": "SHA256 of text with CRLF normalized to LF",
+    "post_evaluation_portability_patch": {
+      "utc": "2026-11-29T06:36:57.143569+00:00",
+      "original_code_sha256": "ff1217e575bc11e8f587a93595ef4a2df7681c936c0483f300b8529cef771ca9",
+      "new_code_sha256": "416bd88ec507b180344ca35d4034663041f3b9936248f92545bf3ea56815a01b",
+      "change": "Normalize CRLF to LF before text hashing for Git cross-platform portability; no scoring, settings, selection, seeds or primary comparison changed; original lock time retained."
+    }
   }
 }
