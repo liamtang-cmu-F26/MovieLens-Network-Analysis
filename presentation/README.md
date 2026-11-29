@@ -12,6 +12,13 @@ All 14 slides use a consistent dark navy theme, including chart backgrounds,
 axes, legends, tables and backup slides. The theme update preserves every
 charted value and the embedded animation.
 
+The latest local copy is `Team11_Final_Presentation_Dark_Animated.pptx` in
+`Final Project Deliverables`. Its blue-and-white styling is preserved. It has
+two embedded GIF explanations: movie–user–movie diffusion on slide 4 and a
+weighted node2vec walk on slide 12. All 14 slides have native, click-controlled
+Fade transitions; slides do not advance automatically. Use PowerPoint Slide
+Show for motion, since static previews show only individual GIF frames.
+
 The same PowerPoint is copied to the workspace's `Final Project Deliverables`
 folder. Slide 4 contains the actual animated GIF; slide previews may show one
 frame. `assets/README.md` describes data provenance and the cinema artwork

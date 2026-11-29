@@ -22,6 +22,13 @@ The final PowerPoint uses a cinema palette with actual MovieLens evidence.
   embedded as GIF bytes, not replaced with a still image. Static previews may
   show only the first frame.
 - `diffusion-final-frame.png`: a still of the final explanatory stage.
+- `node2vec-real-walk.gif`: a second-order weighted walk using the actual
+  validation reference graph, p=1, q=2, seed 755. The small displayed graph is
+  an induced neighborhood excerpt; sampling probabilities use full-graph
+  adjacency and cosine weights. Gold motion shows the sampled step. Colors
+  show communities for display only, never as training input. The eight
+  visited movie IDs/titles are recorded in `node2vec_walk.csv`. No embedding
+  was refitted for this illustration.
 
 `create_visual_assets.py` produces only presentation visuals from existing
 data/graph exports. It does not fit recommenders or rerun evaluation.

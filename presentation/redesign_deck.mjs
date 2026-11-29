@@ -134,3 +134,15 @@ export function applyDarkTheme(p){
   }
  }
 }
+
+export function addWalkAnimation(p,root){
+ const s=p.slides.getItem(11);
+ s.shapes.items[0].text='How node2vec learns graph context';
+ edit(s.shapes.items[0],{left:64,top:45,width:1150,height:85},42,WHITE,true);
+ s.shapes.items[1].text='Walk contexts → movie vectors\n\np=1 · q=2 (chosen on validation)\n32 dimensions · window 5\n10 walks/movie × 40 steps\n5 epochs · one worker\nSeeds 755, 756, 757';
+ edit(s.shapes.items[1],{left:68,top:155,width:550,height:300},25,WHITE);
+ s.shapes.items[2].text='Test graph\n3,606 films · 50,040 edges\n3,115 embedded films · 491 isolates';
+ edit(s.shapes.items[2],{left:68,top:475,width:560,height:115},26,WHITE,true);
+ image(s,root,'node2vec-real-walk.gif',{left:650,top:155,width:560,height:440},'Animated actual weighted node2vec walk on the validation reference movie graph, p=1 q=2; one illustrative walk, not a learned embedding');
+ s.speakerNotes.append('\nAnimation: one actual weighted second-order walk on the validation reference graph, p=1, q=2 and seed 755. Gold movement shows the current step; node colors identify movie communities for display only. Community labels never enter walk training. The small displayed neighborhood is an induced excerpt; transition probabilities use the full reference graph. This is an explanation of walk sampling, not an embedding fit or an accuracy result. Source: presentation/assets/node2vec_walk.csv and create_walk_animation.py.');
+}

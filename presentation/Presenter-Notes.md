@@ -50,6 +50,8 @@ Optional backup. Coverage is the number of unique films recommended divided by t
 
 Optional backup. All graph weights enter second-order walk probabilities. Weighted node2vec uses factor 1/p for return, one for a neighbour of the previous node and 1/q otherwise. Model fitting omits isolates and uses no genres, community labels, target histories or evaluation labels. The selection objective equally weights all four histories and three seeds in visible_only validation. Choice was recorded before test accuracy. Primary test comparison was full-history node2vec versus item cosine. Other contrasts are exploratory with no multiplicity correction. Source: final/validation_lock.json and final/test/experiment_config.json. Test reference cutoff: December 29, 2000 23:43:34 UTC.
 
+Animation cue for slide 12: the gold marker follows one actual weighted node2vec walk (p=1, q=2) through the validation reference movie graph. The displayed neighborhood is an excerpt; sampling uses the full graph. Community colors aid interpretation and never enter model training. No embedding or recommendation evaluation was rerun for this animation. Source: presentation/assets/node2vec_walk.csv.
+
 ## Slide 13
 
 Optional backup. Source: outputs/milestone2/final/test/metrics.csv. Each metric is a macro average across users. Node2vec seed means are averaged equally. See embedding_seed_variation.csv for across-training-seed SD and range. Paired user-bootstrap confidence intervals are in paired_differences.csv; no seed run is treated as another independent user.
