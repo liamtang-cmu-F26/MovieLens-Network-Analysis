@@ -1,10 +1,17 @@
 # Final project presentation
 
-The saved editable deck is **Team 11 — Network-Aware Movie Recommendation —
-Final Presentation** in the connected Spaces viewer. Export/download it as
-PowerPoint (`.pptx`) from that viewer. It contains **nine main slides** plus
-**five optional backup slides**. The main talk targets 5:45, with a proposed
-speaking split in the notes. Team 11 presents December 2, 2026.
+The current visual edition is
+**`output/Team11_Final_Presentation_Cinema.pptx`**. Use this PowerPoint file for
+the cinema theme, real-data images and embedded diffusion GIF. The earlier
+Spaces deck remains the text-focused version; image saving failed there, so
+the redesigned PowerPoint was produced with Artifact Tool locally. It contains
+**nine main slides** plus **five optional backup slides**. The main talk targets
+5:45, with a proposed speaking split in the notes. Team 11 presents December 2.
+
+The same PowerPoint is copied to the workspace's `Final Project Deliverables`
+folder. Slide 4 contains the actual animated GIF; slide previews may show one
+frame. `assets/README.md` describes data provenance and the cinema artwork
+prompt. No recommendation fitting or test evaluation was rerun for the redesign.
 
 `Presenter-Notes.md` contains the same speaking notes, timing and source links.
 `final_deck.mjs` contains the result/backup authoring callbacks for Artifact
