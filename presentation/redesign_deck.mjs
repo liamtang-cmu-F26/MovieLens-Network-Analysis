@@ -99,3 +99,38 @@ export async function redesign({presentation:p,input}){
  if(!input.local)await p.render({slide:Array.from({length:input.end-input.start+1},(_,j)=>input.start+j)});
  return {restyled:[input.start+1,input.end+1],slides:p.slides.items.length};
 }
+
+// Final theme pass: every slide, including quantitative charts and backup tables.
+export function applyDarkTheme(p){
+ const colors={'Popularity':'#A7B7C8','Item cosine':TEAL,'Binary':'#8DB7E8','Binary diffusion':'#8DB7E8','Seed weights':GOLD,'Edge weights':'#D68FCB','node2vec':'#FF956F'};
+ for(const [i,s] of p.slides.items.entries()){
+  s.background.fill=NAVY;
+  for(const [j,t] of s.shapes.items.entries()){
+   const content=t.text.toString();
+   let color=WHITE;
+   if(content.startsWith('FINAL PROJECT'))color=GOLD;
+   else if(/^\d{2}$/.test(content))color='#91A8BC';
+   else if(content.startsWith('GRAPH EXCERPT')||content.startsWith('REAL RATINGS'))color=GOLD;
+   else if(content==='−17.18 pp')color='#FF956F';
+   else if(j>0&&(/^(Full-history|Full history|Same 321|Shared popularity|142 validation|Validation graph|Next:|Pruning changes|321 users|We test|Lessons learned)/.test(content)))color=TEAL;
+   t.text.style={color};
+  }
+  for(const c of s.charts.items){
+   c.chartFill=NAVY;c.plotAreaFill=NAVY;
+   c.xAxis={textStyle:{fill:WHITE,fontSize:i===10?14:17},line:{fill:'#40566B',width:1}};
+   c.yAxis={textStyle:{fill:WHITE,fontSize:17},majorGridlines:{fill:'#2B4054',width:1},line:{fill:'#40566B',width:1}};
+   c.legend={textStyle:{fill:WHITE,fontSize:17}};
+   c.dataLabels={textStyle:{fill:WHITE,fontSize:17}};
+   for(const series of c.series.items){
+    const color=colors[series.name];
+    if(color){series.line={fill:color,width:3};series.fill=color;}
+    else if(i===10)series.fill=TEAL;
+   }
+  }
+  const rowCount=i===2?5:i===12?7:0;
+  if(rowCount)for(const table of s.tables.items){
+   for(let r=0;r<rowCount;r++)table.cells.block({row:r,column:0,rowCount:1,columnCount:3}).assign({fill:r===0?'#263D52':r%2?'#122333':'#192E40',textStyle:{color:WHITE,bold:r===0}});
+   table.borders.assign({fill:'#354D62',width:1,style:'solid'});
+  }
+ }
+}

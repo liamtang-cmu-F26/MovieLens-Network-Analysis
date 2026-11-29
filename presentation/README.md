@@ -8,6 +8,10 @@ the redesigned PowerPoint was produced with Artifact Tool locally. It contains
 **nine main slides** plus **five optional backup slides**. The main talk targets
 5:45, with a proposed speaking split in the notes. Team 11 presents December 2.
 
+All 14 slides use a consistent dark navy theme, including chart backgrounds,
+axes, legends, tables and backup slides. The theme update preserves every
+charted value and the embedded animation.
+
 The same PowerPoint is copied to the workspace's `Final Project Deliverables`
 folder. Slide 4 contains the actual animated GIF; slide previews may show one
 frame. `assets/README.md` describes data provenance and the cinema artwork
