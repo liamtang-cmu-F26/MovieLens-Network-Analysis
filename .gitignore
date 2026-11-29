@@ -15,4 +15,6 @@ ml-1m/
 data/
 *.dat
 ml-1m.zip
+outputs/milestone2/final/embedding_cache/
+*_run.log
 

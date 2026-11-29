@@ -1,0 +1,20 @@
+[
+  {
+    "rows": 15904,
+    "users": 142,
+    "eligible_positives": 3063,
+    "checks": "cohort, unique rows, catalog, masks, hits, denominators, fallback rankings, full-history equality, baseline reproduction",
+    "status": "passed",
+    "snapshot": "validation",
+    "extra_checks": "all methods/settings/seeds, time separation, raw cohort counts, independent popularity ranks, seed fallback reasons, diffusion resource conservation, aggregate recomputation, output hashes"
+  },
+  {
+    "rows": 20544,
+    "users": 321,
+    "eligible_positives": 13590,
+    "checks": "cohort, unique rows, catalog, masks, hits, denominators, fallback rankings, full-history equality, baseline reproduction",
+    "status": "passed",
+    "snapshot": "test",
+    "extra_checks": "all methods/settings/seeds, time separation, raw cohort counts, independent popularity ranks, seed fallback reasons, diffusion resource conservation, aggregate recomputation, output hashes"
+  }
+]

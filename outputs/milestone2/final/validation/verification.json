@@ -1,0 +1,7 @@
+{
+  "rows": 15904,
+  "users": 142,
+  "eligible_positives": 3063,
+  "checks": "cohort, unique rows, catalog, masks, hits, denominators, fallback rankings, full-history equality, baseline reproduction",
+  "status": "passed"
+}

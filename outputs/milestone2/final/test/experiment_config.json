@@ -1,0 +1,105 @@
+{
+  "snapshot": "test",
+  "cutoff_utc": "2000-12-29T23:43:34+00:00",
+  "end_utc": null,
+  "methods": [
+    "popularity",
+    "item_cosine",
+    "binary_diffusion",
+    "weighted_seed_diffusion",
+    "weighted_transition_diffusion",
+    "node2vec"
+  ],
+  "conditions": [
+    "visible_only",
+    "full_pre_cutoff"
+  ],
+  "embedding_seeds": [
+    755,
+    756,
+    757
+  ],
+  "settings": [
+    {
+      "name": "inward",
+      "p": 1.0,
+      "q": 2.0
+    }
+  ],
+  "walk_config": {
+    "dimensions": 32,
+    "walk_length": 40,
+    "num_walks": 10,
+    "window": 5,
+    "epochs": 5,
+    "workers": 1,
+    "negative": 5
+  },
+  "split_seed": 755,
+  "reference_fraction": 0.7,
+  "histories": [
+    1,
+    5,
+    10,
+    "full"
+  ],
+  "relevance": "rating >=4 in later window and common candidate catalog",
+  "precision_denominator": 10,
+  "aggregation": "macro over users; node2vec seed variation reported separately",
+  "fallback": "positive-degree popularity, descending degree, ascending movie ID ties; condition-specific seen mask",
+  "graph_config": {
+    "snapshot": "test",
+    "cutoff_utc": "2000-12-29T23:43:34+00:00",
+    "reference_fraction": 0.7,
+    "user_split_seed": 755,
+    "reference_ratings": 625277,
+    "reference_users": 4208,
+    "positive_reference_edges": 365433,
+    "reference_ratings_sha256": "f54d32d2c239d15be989449bf963839313e857af8132302f1d9f2314f1782ac9",
+    "candidate_movies": 3606,
+    "connected_movies": 3115,
+    "isolated_movies": 491,
+    "undirected_edges": 50040,
+    "components_including_isolates": 492,
+    "largest_component_movies": 3115,
+    "neighbors_per_movie_before_union": 20,
+    "minimum_shared_positive_users": 3,
+    "edge_weight": "binary positive rating cosine similarity",
+    "symmetrization": "union of top neighbours, each undirected edge exported once",
+    "community_algorithm": "weighted Louvain",
+    "community_resolution": 1,
+    "community_threshold": 1e-07,
+    "reported_partition_seed": 755,
+    "stability_seeds": [
+      755,
+      756,
+      757
+    ],
+    "communities": 8,
+    "weighted_modularity": 0.5718319160673816,
+    "versions": {
+      "python": "3.12.10",
+      "networkx": "3.7",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3"
+    },
+    "isolates": "community_id=-1, retained in nodes, excluded from Louvain and stability",
+    "representatives": "three movies with highest weighted graph strength per community",
+    "genre_interpretation": "multi-label genre prevalence, descriptive, no significance test",
+    "stability_interpretation": "algorithm seeds on one fixed graph, not sampling uncertainty",
+    "movie_graph_nodes_sha256": "27a858d566394ef7ae5b07d0188e33ae585f1234f6c9ac22201252ca9ae8fc65",
+    "movie_graph_edges_sha256": "038af3cccc0e2845989e7fe16299977642c5a8afd0e850243f6e8a3d7776101d"
+  },
+  "graph_edges_sha256": "f1704a72cecd4e37ea1837b163def165fd30b3d191d1909888843c21ec10c6e6",
+  "graph_nodes_sha256": "4d07c7b3a1a3bbda319cda317430a211624d0feaaeb928fd9c1a4f282f365559",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3",
+    "networkx": "3.7",
+    "gensim": "4.4.0"
+  },
+  "code_sha256": "416bd88ec507b180344ca35d4034663041f3b9936248f92545bf3ea56815a01b",
+  "per_user_sha256": "782d2c374ec83e7b4ea03d8e28c406b8aac7ec5d0936c091850eb67cadb325d5",
+  "hash_policy": "SHA256 of text with CRLF normalized to LF"
+}

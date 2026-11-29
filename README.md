@@ -2,6 +2,21 @@
 
 Python analysis of the MovieLens 1M dataset as a weighted user–movie bipartite network.
 
+## Final experiments
+
+The complete six-method validation, locked test evaluation, weighted diffusion,
+node2vec and exclusion-control workflow is documented in
+[docs/FINAL_EXPERIMENTS.md](docs/FINAL_EXPERIMENTS.md). Run validation before test:
+
+```powershell
+python run_final_experiments.py validation
+python run_final_experiments.py test
+python report_final_experiments.py
+```
+
+Expanded exports are separate under `outputs/milestone2/final/`; the original
+three-method validation results remain the reproduction reference.
+
 ## Structure
 
 ```text

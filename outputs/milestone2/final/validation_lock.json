@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-11-29T06:27:14.111186+00:00",
+  "primary_metric": "macro Precision@10, equal average of four histories and three seeds, visible_only validation",
+  "primary_test_comparison": "node2vec versus item_cosine at full history, visible_only; paired users, seed-averaged node2vec",
+  "secondary_comparisons": "other histories, weighted variants and exclusion conditions are exploratory; no multiplicity correction",
+  "validation_setting_scores": {
+    "inward": 0.022535211267605635,
+    "outward": 0.021713615023474176,
+    "unbiased": 0.021654929577464788
+  },
+  "chosen_node2vec": {
+    "name": "inward",
+    "p": 1.0,
+    "q": 2.0
+  },
+  "embedding_seeds": [
+    755,
+    756,
+    757
+  ],
+  "walk_config": {
+    "dimensions": 32,
+    "walk_length": 40,
+    "num_walks": 10,
+    "window": 5,
+    "epochs": 5,
+    "workers": 1,
+    "negative": 5
+  },
+  "code_sha256": "416bd88ec507b180344ca35d4034663041f3b9936248f92545bf3ea56815a01b",
+  "validation_per_user_sha256": "9c16dbbf3b296938cb3a0d527f26624f4cdf4f7d705acedb89895802c90e5d4b",
+  "methods": [
+    "popularity",
+    "item_cosine",
+    "binary_diffusion",
+    "weighted_seed_diffusion",
+    "weighted_transition_diffusion",
+    "node2vec"
+  ],
+  "conditions": [
+    "visible_only",
+    "full_pre_cutoff"
+  ],
+  "graph_neighbors": 20,
+  "min_shared_users": 3,
+  "hash_policy": "SHA256 of text with CRLF normalized to LF",
+  "post_evaluation_portability_patch": {
+    "utc": "2026-11-29T06:36:57.143569+00:00",
+    "original_code_sha256": "ff1217e575bc11e8f587a93595ef4a2df7681c936c0483f300b8529cef771ca9",
+    "new_code_sha256": "416bd88ec507b180344ca35d4034663041f3b9936248f92545bf3ea56815a01b",
+    "change": "Normalize CRLF to LF before text hashing for Git cross-platform portability; no scoring, settings, selection, seeds or primary comparison changed; original lock time retained."
+  }
+}

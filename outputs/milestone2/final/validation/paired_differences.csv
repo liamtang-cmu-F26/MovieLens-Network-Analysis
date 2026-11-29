@@ -1,0 +1,225 @@
+comparison,history_length,exclusion_condition,first,second,embedding_setting,metric,users,difference_pp,ci_low_pp,ci_high_pp
+method,1,full_pre_cutoff,item_cosine,popularity,,precision_at_10,142,-0.2816901408450703,-1.6901408450704227,1.056338028169014
+method,1,full_pre_cutoff,item_cosine,popularity,,recall_at_10,142,-0.1989094257854362,-1.7990114157219343,1.737354701938246
+method,1,full_pre_cutoff,binary_diffusion,popularity,,precision_at_10,142,0.1408450704225351,-0.915492957746479,1.1971830985915493
+method,1,full_pre_cutoff,binary_diffusion,popularity,,recall_at_10,142,0.28848767460396857,-1.1806232993993804,2.1348045015437074
+method,1,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,0.0,0.0,0.0
+method,1,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,0.0,0.0,0.0
+method,1,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.2816901408450705,-0.07042253521126755,0.7042253521126762
+method,1,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.05500615989078681,-0.05767940979208584,0.180879722781131
+method,1,full_pre_cutoff,node2vec,popularity,inward,precision_at_10,142,-3.3333333333333335,-5.093896713615023,-1.8075117370892018
+method,1,full_pre_cutoff,node2vec,popularity,inward,recall_at_10,142,-1.3831976192139,-2.777099380071239,0.12624704145363522
+method,1,full_pre_cutoff,node2vec,popularity,outward,precision_at_10,142,-3.286384976525821,-5.046948356807512,-1.784037558685446
+method,1,full_pre_cutoff,node2vec,popularity,outward,recall_at_10,142,-1.7013791342100066,-2.8603496949711653,-0.5983905391050108
+method,1,full_pre_cutoff,node2vec,popularity,unbiased,precision_at_10,142,-3.286384976525821,-5.023474178403756,-1.7605633802816898
+method,1,full_pre_cutoff,node2vec,popularity,unbiased,recall_at_10,142,-1.8275819191933333,-2.8906076654671606,-0.9338801833900037
+method,1,full_pre_cutoff,node2vec,item_cosine,inward,precision_at_10,142,-3.0516431924882625,-4.883215962441314,-1.572769953051643
+method,1,full_pre_cutoff,node2vec,item_cosine,inward,recall_at_10,142,-1.1842881934284635,-2.010947568935383,-0.47170830915758843
+method,1,full_pre_cutoff,node2vec,item_cosine,outward,precision_at_10,142,-3.004694835680751,-4.741784037558686,-1.5258215962441313
+method,1,full_pre_cutoff,node2vec,item_cosine,outward,recall_at_10,142,-1.5024697084245708,-2.694782085560246,-0.6213478073332179
+method,1,full_pre_cutoff,node2vec,item_cosine,unbiased,precision_at_10,142,-3.0046948356807506,-4.765845070422534,-1.5492957746478868
+method,1,full_pre_cutoff,node2vec,item_cosine,unbiased,recall_at_10,142,-1.6286724934078973,-3.3887262605220627,-0.5181983534253058
+method,1,visible_only,item_cosine,popularity,,precision_at_10,142,0.28169014084507044,-0.915492957746479,1.4788732394366197
+method,1,visible_only,item_cosine,popularity,,recall_at_10,142,0.7083843496975838,-0.4238446274029215,2.4680022915803734
+method,1,visible_only,binary_diffusion,popularity,,precision_at_10,142,0.21126760563380276,-0.6338028169014085,0.9859154929577464
+method,1,visible_only,binary_diffusion,popularity,,recall_at_10,142,0.7227183930572523,-0.34617992838029066,2.459804349835973
+method,1,visible_only,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,0.0,0.0,0.0
+method,1,visible_only,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,0.0,0.0,0.0
+method,1,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,-0.07042253521126755,-0.42253521126760557,0.35211267605633817
+method,1,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,-0.6947435945459994,-2.1426430925981417,0.059934072520227755
+method,1,visible_only,node2vec,popularity,inward,precision_at_10,142,-1.2910798122065725,-2.652582159624413,-0.14084507042253513
+method,1,visible_only,node2vec,popularity,inward,recall_at_10,142,-0.035046750280018565,-0.8807468118709737,1.172650316264268
+method,1,visible_only,node2vec,popularity,outward,precision_at_10,142,-1.1502347417840373,-2.464788732394366,0.04694835680751194
+method,1,visible_only,node2vec,popularity,outward,recall_at_10,142,-0.24499595177901812,-0.8774066444080739,0.44497120214516545
+method,1,visible_only,node2vec,popularity,unbiased,precision_at_10,142,-1.2910798122065723,-2.6995305164319245,-0.07042253521126747
+method,1,visible_only,node2vec,popularity,unbiased,recall_at_10,142,-0.47211985230368547,-0.9640635985126113,-0.03486511949729937
+method,1,visible_only,node2vec,item_cosine,inward,precision_at_10,142,-1.572769953051643,-2.793427230046948,-0.5868544600938966
+method,1,visible_only,node2vec,item_cosine,inward,recall_at_10,142,-0.7434310999776023,-1.3817709453694145,-0.2662321658594134
+method,1,visible_only,node2vec,item_cosine,outward,precision_at_10,142,-1.4319248826291078,-2.535211267605634,-0.44600938967136133
+method,1,visible_only,node2vec,item_cosine,outward,recall_at_10,142,-0.953380301476602,-2.1081486194767947,-0.22522574365607742
+method,1,visible_only,node2vec,item_cosine,unbiased,precision_at_10,142,-1.572769953051643,-2.746478873239436,-0.6103286384976523
+method,1,visible_only,node2vec,item_cosine,unbiased,recall_at_10,142,-1.180504202001269,-2.844763647605739,-0.24049038287450478
+method,10,full_pre_cutoff,item_cosine,popularity,,precision_at_10,142,0.7746478873239437,-0.563380281690141,2.112676056338028
+method,10,full_pre_cutoff,item_cosine,popularity,,recall_at_10,142,0.22250438777769452,-1.4385012308003833,2.194731915847631
+method,10,full_pre_cutoff,binary_diffusion,popularity,,precision_at_10,142,0.6338028169014084,-0.3521126760563381,1.6214788732394114
+method,10,full_pre_cutoff,binary_diffusion,popularity,,recall_at_10,142,2.01379801452428,0.03814643022285661,4.2918745275764625
+method,10,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,-0.21126760563380284,-0.6338028169014086,0.21126760563380284
+method,10,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,-0.5358892926303631,-1.454810848227635,0.03927035513435792
+method,10,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.563380281690141,1.5636944008805023e-16,1.197183098591549
+method,10,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.6520027244365679,-0.1176928923649102,1.6132435809697425
+method,10,full_pre_cutoff,node2vec,popularity,inward,precision_at_10,142,-7.065727699530516,-9.577464788732394,-4.718309859154929
+method,10,full_pre_cutoff,node2vec,popularity,inward,recall_at_10,142,-2.743600050029425,-5.415910091338075,-0.15661130446595634
+method,10,full_pre_cutoff,node2vec,popularity,outward,precision_at_10,142,-7.253521126760563,-9.694835680751174,-5.0
+method,10,full_pre_cutoff,node2vec,popularity,outward,recall_at_10,142,-3.217998354230677,-5.603206431958638,-0.9177079163125965
+method,10,full_pre_cutoff,node2vec,popularity,unbiased,precision_at_10,142,-7.347417840375588,-9.835680751173708,-5.070422535211269
+method,10,full_pre_cutoff,node2vec,popularity,unbiased,recall_at_10,142,-3.236627963721719,-5.713670357709262,-0.830025463544459
+method,10,full_pre_cutoff,node2vec,item_cosine,inward,precision_at_10,142,-7.840375586854462,-10.422535211267604,-5.469483568075118
+method,10,full_pre_cutoff,node2vec,item_cosine,inward,recall_at_10,142,-2.9661044378071195,-5.211190319946999,-0.9501980130260629
+method,10,full_pre_cutoff,node2vec,item_cosine,outward,precision_at_10,142,-8.028169014084508,-10.657276995305164,-5.68075117370892
+method,10,full_pre_cutoff,node2vec,item_cosine,outward,recall_at_10,142,-3.4405027420083716,-5.614778528215228,-1.49628434958581
+method,10,full_pre_cutoff,node2vec,item_cosine,unbiased,precision_at_10,142,-8.12206572769953,-10.751173708920188,-5.751173708920188
+method,10,full_pre_cutoff,node2vec,item_cosine,unbiased,recall_at_10,142,-3.459132351499413,-5.716140979697594,-1.473647414294504
+method,10,visible_only,item_cosine,popularity,,precision_at_10,142,-0.35211267605633795,-1.5492957746478873,0.8450704225352111
+method,10,visible_only,item_cosine,popularity,,recall_at_10,142,-0.6804868143460783,-2.8914066825204734,1.500319023626198
+method,10,visible_only,binary_diffusion,popularity,,precision_at_10,142,-1.0563380281690142,-1.9718309859154928,-0.21126760563380284
+method,10,visible_only,binary_diffusion,popularity,,recall_at_10,142,-1.099092938489926,-2.902649934785419,0.07314544754318784
+method,10,visible_only,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,0.14084507042253516,-0.28169014084507044,0.5633802816901408
+method,10,visible_only,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,0.8751965283118304,-0.053744757802333995,2.503797870936238
+method,10,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.21126760563380284,-0.14084507042253516,0.5633802816901409
+method,10,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,-0.033924031574299476,-0.4865062436092465,0.29409307128230366
+method,10,visible_only,node2vec,popularity,inward,precision_at_10,142,-3.5211267605633805,-5.164319248826291,-2.0181924882629194
+method,10,visible_only,node2vec,popularity,inward,recall_at_10,142,-1.0801075643631177,-3.317243717055597,1.0349178194080828
+method,10,visible_only,node2vec,popularity,outward,precision_at_10,142,-3.732394366197184,-5.352112676056339,-2.206572769953052
+method,10,visible_only,node2vec,popularity,outward,recall_at_10,142,-1.2217698756055277,-3.3869199503982617,0.7313221122082133
+method,10,visible_only,node2vec,popularity,unbiased,precision_at_10,142,-3.755868544600939,-5.375586854460094,-2.276995305164319
+method,10,visible_only,node2vec,popularity,unbiased,recall_at_10,142,-1.199468869143455,-3.455063240837676,0.9753943342877632
+method,10,visible_only,node2vec,item_cosine,inward,precision_at_10,142,-3.169014084507042,-4.765845070422535,-1.784037558685446
+method,10,visible_only,node2vec,item_cosine,inward,recall_at_10,142,-0.39962075001703956,-1.6611704860629708,0.9544413309047792
+method,10,visible_only,node2vec,item_cosine,outward,precision_at_10,142,-3.3802816901408446,-5.023474178403756,-1.9718309859154928
+method,10,visible_only,node2vec,item_cosine,outward,recall_at_10,142,-0.5412830612594491,-1.897909196291952,0.8434737823181999
+method,10,visible_only,node2vec,item_cosine,unbiased,precision_at_10,142,-3.403755868544601,-4.953051643192488,-1.9953051643192488
+method,10,visible_only,node2vec,item_cosine,unbiased,recall_at_10,142,-0.5189820547973767,-1.7691852136336634,0.8547845567595703
+method,5,full_pre_cutoff,item_cosine,popularity,,precision_at_10,142,-0.42253521126760585,-2.5352112676056335,1.4788732394366197
+method,5,full_pre_cutoff,item_cosine,popularity,,recall_at_10,142,-2.3718012037959695,-4.386424841320796,-0.745979251430037
+method,5,full_pre_cutoff,binary_diffusion,popularity,,precision_at_10,142,0.35211267605633795,-0.9859154929577464,1.4806338028168764
+method,5,full_pre_cutoff,binary_diffusion,popularity,,recall_at_10,142,0.2574906299894655,-1.2139132850022538,2.1839684615787607
+method,5,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,-0.2816901408450703,-0.6338028169014084,7.818472004402512e-17
+method,5,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,-0.3305702559084814,-0.9156587618145756,0.0808977087509726
+method,5,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.7042253521126762,0.0704225352112677,1.3380281690140847
+method,5,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.881375345097738,0.16433354641667824,1.8614853347871063
+method,5,full_pre_cutoff,node2vec,popularity,inward,precision_at_10,142,-5.938967136150235,-8.262910798122066,-3.896713615023474
+method,5,full_pre_cutoff,node2vec,popularity,inward,recall_at_10,142,-3.97974170787916,-6.241803615523138,-2.000312040035245
+method,5,full_pre_cutoff,node2vec,popularity,outward,precision_at_10,142,-6.032863849765258,-8.28638497652582,-4.107981220657277
+method,5,full_pre_cutoff,node2vec,popularity,outward,recall_at_10,142,-4.1728819514050075,-6.34462613277499,-2.318718786497544
+method,5,full_pre_cutoff,node2vec,popularity,unbiased,precision_at_10,142,-5.892018779342723,-8.12206572769953,-3.92018779342723
+method,5,full_pre_cutoff,node2vec,popularity,unbiased,recall_at_10,142,-4.0714964903239625,-6.220926401150323,-2.241450895575241
+method,5,full_pre_cutoff,node2vec,item_cosine,inward,precision_at_10,142,-5.516431924882629,-7.629107981220656,-3.4976525821596245
+method,5,full_pre_cutoff,node2vec,item_cosine,inward,recall_at_10,142,-1.607940504083191,-2.8189078435768193,-0.3778560672816532
+method,5,full_pre_cutoff,node2vec,item_cosine,outward,precision_at_10,142,-5.610328638497652,-7.769953051643193,-3.615023474178404
+method,5,full_pre_cutoff,node2vec,item_cosine,outward,recall_at_10,142,-1.8010807476090376,-2.9263793623117156,-0.7361910566859904
+method,5,full_pre_cutoff,node2vec,item_cosine,unbiased,precision_at_10,142,-5.469483568075118,-7.55868544600939,-3.615023474178404
+method,5,full_pre_cutoff,node2vec,item_cosine,unbiased,recall_at_10,142,-1.6996952865279926,-2.8294078372012783,-0.6864671458333896
+method,5,visible_only,item_cosine,popularity,,precision_at_10,142,-0.07042253521126764,-1.5492957746478875,1.4788732394366197
+method,5,visible_only,item_cosine,popularity,,recall_at_10,142,-1.0672539584828484,-2.8500139845602175,0.1048419649270363
+method,5,visible_only,binary_diffusion,popularity,,precision_at_10,142,-0.915492957746479,-1.8309859154929577,-1.954618001100628e-17
+method,5,visible_only,binary_diffusion,popularity,,recall_at_10,142,-1.232678126723361,-2.981034001207839,-0.136907030417839
+method,5,visible_only,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,0.21126760563380279,-0.07042253521126761,0.5633802816901408
+method,5,visible_only,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,0.7459832971257496,-0.001982760087092604,2.195415985496311
+method,5,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,7.818472004402512e-17,-0.4225352112676055,0.42253521126760585
+method,5,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.01647728964214355,-0.05967552884105764,0.10727453049071485
+method,5,visible_only,node2vec,popularity,inward,precision_at_10,142,-2.300469483568075,-3.9671361502347415,-0.7042253521126762
+method,5,visible_only,node2vec,popularity,inward,recall_at_10,142,-1.6344124634488186,-3.5707080285977097,-0.1502677739718859
+method,5,visible_only,node2vec,popularity,outward,precision_at_10,142,-2.323943661971831,-3.779342723004695,-0.9154929577464787
+method,5,visible_only,node2vec,popularity,outward,recall_at_10,142,-1.9592393831548711,-3.847400682919755,-0.6124439417340319
+method,5,visible_only,node2vec,popularity,unbiased,precision_at_10,142,-2.3943661971830985,-3.9671361502347424,-0.8685446009389672
+method,5,visible_only,node2vec,popularity,unbiased,recall_at_10,142,-1.8398560149088947,-3.781555762863789,-0.41057305861380194
+method,5,visible_only,node2vec,item_cosine,inward,precision_at_10,142,-2.230046948356808,-3.897300469483568,-0.727699530516432
+method,5,visible_only,node2vec,item_cosine,inward,recall_at_10,142,-0.5671585049659702,-1.6142919021901379,0.37243389110901914
+method,5,visible_only,node2vec,item_cosine,outward,precision_at_10,142,-2.253521126760563,-3.755868544600939,-0.9154929577464787
+method,5,visible_only,node2vec,item_cosine,outward,recall_at_10,142,-0.891985424672023,-1.8141781268676358,-0.21478077610812404
+method,5,visible_only,node2vec,item_cosine,unbiased,precision_at_10,142,-2.3239436619718314,-3.873239436619718,-0.915492957746479
+method,5,visible_only,node2vec,item_cosine,unbiased,recall_at_10,142,-0.7726020564260466,-1.7573741777874499,0.05102315521205793
+method,full,full_pre_cutoff,item_cosine,popularity,,precision_at_10,142,2.112676056338028,0.6338028169014084,3.6619718309859146
+method,full,full_pre_cutoff,item_cosine,popularity,,recall_at_10,142,0.28560983574152315,-1.1781824585657514,1.718355207106464
+method,full,full_pre_cutoff,binary_diffusion,popularity,,precision_at_10,142,0.7746478873239436,0.14084507042253508,1.4084507042253522
+method,full,full_pre_cutoff,binary_diffusion,popularity,,recall_at_10,142,0.303488060103229,-0.13939711789778814,0.8264741624102179
+method,full,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,0.07042253521126768,-0.35211267605633784,0.42253521126760574
+method,full,full_pre_cutoff,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,0.0728783337105593,-0.010206164523372117,0.2064785592036051
+method,full,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.7042253521126761,0.1408450704225351,1.3380281690140845
+method,full,full_pre_cutoff,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.5557228478958146,-0.5405618670332927,1.685600978536204
+method,full,full_pre_cutoff,node2vec,popularity,inward,precision_at_10,142,-8.309859154929578,-11.009389671361502,-5.7981220657277
+method,full,full_pre_cutoff,node2vec,popularity,inward,recall_at_10,142,-4.738789928676519,-6.892306155015862,-2.929880968077058
+method,full,full_pre_cutoff,node2vec,popularity,outward,precision_at_10,142,-8.544600938967136,-11.29107981220657,-6.103286384976525
+method,full,full_pre_cutoff,node2vec,popularity,outward,recall_at_10,142,-4.780122313660031,-6.931056922098421,-2.9501578836319595
+method,full,full_pre_cutoff,node2vec,popularity,unbiased,precision_at_10,142,-8.333333333333332,-11.127347417840376,-5.844483568075125
+method,full,full_pre_cutoff,node2vec,popularity,unbiased,recall_at_10,142,-4.689582147408472,-6.816255444256436,-2.886511670655528
+method,full,full_pre_cutoff,node2vec,item_cosine,inward,precision_at_10,142,-10.422535211267606,-13.661971830985914,-7.347417840375588
+method,full,full_pre_cutoff,node2vec,item_cosine,inward,recall_at_10,142,-5.024399764418042,-7.270399306875934,-3.1465226425944515
+method,full,full_pre_cutoff,node2vec,item_cosine,outward,precision_at_10,142,-10.657276995305164,-13.94424882629108,-7.605633802816902
+method,full,full_pre_cutoff,node2vec,item_cosine,outward,recall_at_10,142,-5.065732149401554,-7.420665182306315,-3.117785271072959
+method,full,full_pre_cutoff,node2vec,item_cosine,unbiased,precision_at_10,142,-10.446009389671362,-13.708920187793428,-7.441314553990612
+method,full,full_pre_cutoff,node2vec,item_cosine,unbiased,recall_at_10,142,-4.975191983149994,-7.274883352023075,-3.1122229467149545
+method,full,visible_only,item_cosine,popularity,,precision_at_10,142,2.112676056338028,0.6338028169014086,3.6619718309859146
+method,full,visible_only,item_cosine,popularity,,recall_at_10,142,0.28560983574152315,-1.1739427453815234,1.7229020481682626
+method,full,visible_only,binary_diffusion,popularity,,precision_at_10,142,0.7746478873239436,0.14084507042253516,1.4084507042253522
+method,full,visible_only,binary_diffusion,popularity,,recall_at_10,142,0.303488060103229,-0.14367420934793595,0.8260671019300241
+method,full,visible_only,weighted_seed_diffusion,binary_diffusion,,precision_at_10,142,0.07042253521126768,-0.2816901408450704,0.42253521126760574
+method,full,visible_only,weighted_seed_diffusion,binary_diffusion,,recall_at_10,142,0.0728783337105593,-0.010206164523372117,0.2086030881977292
+method,full,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.7042253521126761,0.1408450704225351,1.3380281690140845
+method,full,visible_only,weighted_transition_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.5557228478958146,-0.5362187484379543,1.6845856230275922
+method,full,visible_only,node2vec,popularity,inward,precision_at_10,142,-8.309859154929578,-11.05692488262911,-5.845070422535212
+method,full,visible_only,node2vec,popularity,inward,recall_at_10,142,-4.738789928676519,-6.9390676880419635,-2.9429990906562433
+method,full,visible_only,node2vec,popularity,outward,precision_at_10,142,-8.544600938967136,-11.36150234741784,-6.150234741784037
+method,full,visible_only,node2vec,popularity,outward,recall_at_10,142,-4.780122313660031,-6.951327895488964,-2.9342679064853403
+method,full,visible_only,node2vec,popularity,unbiased,precision_at_10,142,-8.333333333333332,-11.07981220657277,-5.868544600938968
+method,full,visible_only,node2vec,popularity,unbiased,recall_at_10,142,-4.689582147408472,-6.802556237675082,-2.888319953189907
+method,full,visible_only,node2vec,item_cosine,inward,precision_at_10,142,-10.422535211267606,-13.732394366197184,-7.441314553990611
+method,full,visible_only,node2vec,item_cosine,inward,recall_at_10,142,-5.024399764418042,-7.243279305082232,-3.130217698530709
+method,full,visible_only,node2vec,item_cosine,outward,precision_at_10,142,-10.657276995305164,-14.014084507042252,-7.67605633802817
+method,full,visible_only,node2vec,item_cosine,outward,recall_at_10,142,-5.065732149401554,-7.389188368938567,-3.1102127827285866
+method,full,visible_only,node2vec,item_cosine,unbiased,precision_at_10,142,-10.446009389671362,-13.779342723004696,-7.464201877934279
+method,full,visible_only,node2vec,item_cosine,unbiased,recall_at_10,142,-4.975191983149994,-7.213409775662237,-3.101787578422897
+exclusion,1,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,precision_at_10,142,4.366197183098592,2.746478873239437,6.19718309859155
+exclusion,1,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,recall_at_10,142,2.21287479369028,1.2611583464320804,3.3289940963140947
+exclusion,10,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,precision_at_10,142,5.774647887323943,4.225352112676056,7.464788732394364
+exclusion,10,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,recall_at_10,142,5.456216797906952,3.2649343743189334,8.075657807299013
+exclusion,5,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,precision_at_10,142,5.492957746478873,3.943661971830986,7.183098591549296
+exclusion,5,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,recall_at_10,142,4.082320892685385,2.20452105892244,6.494820634030171
+exclusion,full,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,binary_diffusion,binary_diffusion,,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,precision_at_10,142,3.873239436619719,2.323943661971831,5.563380281690141
+exclusion,1,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,recall_at_10,142,1.7398117366605432,0.9220105354439397,2.7275816053890214
+exclusion,10,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,precision_at_10,142,5.211267605633803,3.732394366197182,6.901408450704223
+exclusion,10,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,recall_at_10,142,3.2463170470165204,1.690704309685491,5.193510463217365
+exclusion,5,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,precision_at_10,142,3.873239436619718,2.394366197183099,5.56338028169014
+exclusion,5,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,recall_at_10,142,1.287604890659438,0.7483721643111964,1.9104158715993997
+exclusion,full,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,item_cosine,item_cosine,,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,precision_at_10,142,2.394366197183099,1.244131455399061,3.8262910798122065
+exclusion,1,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,recall_at_10,142,1.2989546432096821,0.569700335773269,2.203867332527158
+exclusion,10,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,precision_at_10,142,0.5399061032863849,0.30516431924882625,0.8215962441314553
+exclusion,10,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,recall_at_10,142,0.6798333592264398,0.2627980714925475,1.1896701182053717
+exclusion,5,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,precision_at_10,142,0.5868544600938967,0.25821596244131456,0.986502347417832
+exclusion,5,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,recall_at_10,142,0.24682289154221707,0.04237426340747085,0.5564061894416925
+exclusion,full,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,node2vec,node2vec,inward,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,precision_at_10,142,2.300469483568075,1.1737089201877937,3.6619718309859155
+exclusion,1,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,recall_at_10,142,1.1907223297125746,0.4792430561448389,2.08364281039597
+exclusion,10,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,precision_at_10,142,0.5633802816901409,0.3051643192488263,0.8450704225352114
+exclusion,10,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,recall_at_10,142,0.34709736626759746,0.09719658546046621,0.7075988456516903
+exclusion,5,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,precision_at_10,142,0.5164319248826291,0.2347417840375587,0.845070422535211
+exclusion,5,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,recall_at_10,142,0.37850956772242306,0.05646802951127629,0.9256589341874948
+exclusion,full,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,node2vec,node2vec,outward,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,precision_at_10,142,2.4413145539906105,1.3145539906103287,3.8497652582159625
+exclusion,1,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,recall_at_10,142,1.2916434452539154,0.5759430010413552,2.1883232505280725
+exclusion,10,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,precision_at_10,142,0.4929577464788732,0.2347417840375587,0.7981220657276996
+exclusion,10,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,recall_at_10,142,0.30616675031448304,0.10551636040567036,0.5655522792882509
+exclusion,5,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,precision_at_10,142,0.7276995305164319,0.3990610328638497,1.1032863849765258
+exclusion,5,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,recall_at_10,142,0.36051166055749173,0.13434546993725435,0.6775922159822297
+exclusion,full,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,node2vec,node2vec,unbiased,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,popularity,popularity,,precision_at_10,142,4.436619718309859,2.9577464788732395,6.056338028169014
+exclusion,1,full_pre_cutoff minus visible_only,popularity,popularity,,recall_at_10,142,2.6471055121435634,1.5477034552771627,3.97478249867323
+exclusion,10,full_pre_cutoff minus visible_only,popularity,popularity,,precision_at_10,142,4.084507042253521,2.676056338028169,5.704225352112676
+exclusion,10,full_pre_cutoff minus visible_only,popularity,popularity,,recall_at_10,142,2.3433258448927465,1.325623810586003,3.6068168525245525
+exclusion,5,full_pre_cutoff minus visible_only,popularity,popularity,,precision_at_10,142,4.225352112676056,2.746478873239437,5.845070422535212
+exclusion,5,full_pre_cutoff minus visible_only,popularity,popularity,,recall_at_10,142,2.5921521359725586,1.4901448718523118,3.9339307625348083
+exclusion,full,full_pre_cutoff minus visible_only,popularity,popularity,,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,popularity,popularity,,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,precision_at_10,142,4.366197183098592,2.746478873239437,6.19718309859155
+exclusion,1,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,recall_at_10,142,2.21287479369028,1.2476729473095223,3.3180290072651135
+exclusion,10,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,precision_at_10,142,5.422535211267606,3.873239436619718,7.183098591549296
+exclusion,10,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,recall_at_10,142,4.045130976964758,2.324023481259613,6.168889025489107
+exclusion,5,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,precision_at_10,142,5.0,3.5211267605633805,6.619718309859156
+exclusion,5,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,recall_at_10,142,3.0057673396511544,1.6332937535298457,4.801374074582626
+exclusion,full,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,weighted_seed_diffusion,weighted_seed_diffusion,,recall_at_10,142,0.0,0.0,0.0
+exclusion,1,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,precision_at_10,142,4.718309859154929,3.098591549295775,6.549295774647888
+exclusion,1,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,recall_at_10,142,2.9626245481270663,1.5101859769202264,4.911753355670411
+exclusion,10,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,precision_at_10,142,5.774647887323943,4.154929577464789,7.535211267605633
+exclusion,10,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,recall_at_10,142,4.731057732975627,2.784257569007962,6.990901791890364
+exclusion,5,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,precision_at_10,142,5.704225352112676,4.084507042253522,7.464788732394366
+exclusion,5,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,recall_at_10,142,3.870665395106748,2.2745165532702196,5.891298577057901
+exclusion,full,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,precision_at_10,142,0.0,0.0,0.0
+exclusion,full,full_pre_cutoff minus visible_only,weighted_transition_diffusion,weighted_transition_diffusion,,recall_at_10,142,0.0,0.0,0.0

@@ -1,0 +1,43 @@
+{
+  "snapshot": "test",
+  "cutoff_utc": "2000-12-29T23:43:34+00:00",
+  "reference_fraction": 0.7,
+  "user_split_seed": 755,
+  "reference_ratings": 625277,
+  "reference_users": 4208,
+  "positive_reference_edges": 365433,
+  "reference_ratings_sha256": "f54d32d2c239d15be989449bf963839313e857af8132302f1d9f2314f1782ac9",
+  "candidate_movies": 3606,
+  "connected_movies": 3115,
+  "isolated_movies": 491,
+  "undirected_edges": 50040,
+  "components_including_isolates": 492,
+  "largest_component_movies": 3115,
+  "neighbors_per_movie_before_union": 20,
+  "minimum_shared_positive_users": 3,
+  "edge_weight": "binary positive rating cosine similarity",
+  "symmetrization": "union of top neighbours, each undirected edge exported once",
+  "community_algorithm": "weighted Louvain",
+  "community_resolution": 1,
+  "community_threshold": 1e-07,
+  "reported_partition_seed": 755,
+  "stability_seeds": [
+    755,
+    756,
+    757
+  ],
+  "communities": 8,
+  "weighted_modularity": 0.5718319160673816,
+  "versions": {
+    "python": "3.12.10",
+    "networkx": "3.7",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3"
+  },
+  "isolates": "community_id=-1, retained in nodes, excluded from Louvain and stability",
+  "representatives": "three movies with highest weighted graph strength per community",
+  "genre_interpretation": "multi-label genre prevalence, descriptive, no significance test",
+  "stability_interpretation": "algorithm seeds on one fixed graph, not sampling uncertainty",
+  "movie_graph_nodes_sha256": "27a858d566394ef7ae5b07d0188e33ae585f1234f6c9ac22201252ca9ae8fc65",
+  "movie_graph_edges_sha256": "038af3cccc0e2845989e7fe16299977642c5a8afd0e850243f6e8a3d7776101d"
+}
