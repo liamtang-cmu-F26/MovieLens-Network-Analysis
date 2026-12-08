@@ -297,3 +297,23 @@ starting choices. Genre descriptions and modularity are exploratory.
 
 [Community figure](outputs/milestone2/communities/validation/figure_movie_communities.png)
 and [summary table](outputs/milestone2/communities/validation/community_summary.csv).
+
+## Final report and exploratory pruning comparison
+
+The IEEE report, its editable LaTeX source and figures are documented in
+[report/README.md](report/README.md). The final report PDF is
+`report/output/team_11_final_report.pdf`.
+
+Run `python run_pruning_ablation.py` from this directory to reproduce the
+post-presentation graph-support control. It has no command-line parameters:
+it deliberately fixes the existing test cutoff, cohort, catalog, four histories,
+two masks, tie rule and fallback. It compares full cosine, support of at least
+three shared positive users, and support plus top-20 neighbor union under the
+same cosine scorer. This is exploratory, not a retuned main model and not a
+node2vec refit. It saves metrics, per-user results, paired intervals and checks
+under `outputs/milestone2/final/pruning_ablation/`.
+
+Run `python report/build_figures.py` to regenerate report figures and numeric
+tables from the saved CSVs; no models are refitted. The original validation
+selection and final-test exports remain unchanged. Package the current commented
+source and documentation with `python package_final_project.py`.
