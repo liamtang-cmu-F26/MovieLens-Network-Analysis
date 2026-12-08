@@ -39,6 +39,7 @@ def main():
     if args.snapshot == 'validation':
         settings = list(GRID)
     else:
+        # Test settings must match the selection record created before test scoring.
         lock = json.loads(lock_path.read_text())
         assert lock['walk_config'] == WALK_CONFIG and lock['embedding_seeds'] == list(SEEDS)
         assert lock['code_sha256'] == sha(ROOT / 'movielens_network/milestone2_experiments.py'), 'Code changed since validation lock'
@@ -63,6 +64,7 @@ def main():
     write_json(out/'experiment_config.json',config)
     if args.snapshot == 'validation':
         eligible = metrics.loc[metrics.method.eq('node2vec') & metrics.exclusion_condition.eq('visible_only')]
+        # Equal-size user cohorts make this an equal average over histories and seeds.
         scores = eligible.groupby('embedding_setting').precision_at_10.mean()
         chosen = sorted(settings,key=lambda s:(-scores[s['name']],s['name']))[0]
         lock = dict(created_utc=datetime.now(timezone.utc).isoformat(),

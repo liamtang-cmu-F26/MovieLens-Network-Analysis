@@ -17,15 +17,78 @@ python report_final_experiments.py
 Expanded exports are separate under `outputs/milestone2/final/`; the original
 three-method validation results remain the reproduction reference.
 
+## Requirements, inputs, and command parameters
+
+Use Python 3.10 or later. This is a Python project with no separate compilation
+step. Install dependencies with `python -m pip install -r requirements.txt`.
+NumPy/SciPy provide arrays and sparse graph operations, pandas reads and groups
+ratings, NetworkX detects communities, Gensim fits skip-gram embeddings, and
+Matplotlib produces figures.
+
+Download the official [MovieLens 1M archive](https://grouplens.org/datasets/movielens/1m/)
+and extract it into `ml-1m/`. The loader requires `ratings.dat` and `movies.dat`.
+The archive also supplies `users.dat`, whose demographics are unused. Data paths
+refer to the extracted directory, rather than the ZIP. No credentials are needed.
+
+| Command or parameter | Meaning and allowed values | Default |
+|---|---|---|
+| `main.py --data-dir PATH` | Existing directory containing the two required MovieLens files | `ml-1m/` beside the script |
+| `main.py --output-dir PATH` | Writable directory for the Milestone 1 summary and figures | `outputs/` |
+| `run_milestone2.py COMMAND` | Exactly `audit`, `evaluate`, `report`, or `communities` | Required |
+| `run_milestone2.py --data-dir PATH` | MovieLens directory, supported by all four subcommands | `ml-1m/` |
+| `audit/evaluate --output-dir PATH` | Writable destination for cohort audit or three-method validation results | `outputs/milestone2/` |
+| `report --results-dir PATH` | Directory containing `validation_metrics.csv` and `validation_per_user.csv` | `outputs/milestone2/` |
+| `report --output-dir PATH` | Writable destination for the original validation analysis | `outputs/milestone2/analysis/` |
+| `communities --snapshot VALUE` | Exactly `validation` or `test`, selecting the reference cutoff | `validation` |
+| `communities --output-dir PATH` | Writable parent directory, with the snapshot name appended | `outputs/milestone2/communities/` |
+| `run_final_experiments.py SNAPSHOT` | Exactly `validation` or `test` | Required |
+| `run_final_experiments.py --data-dir PATH` | MovieLens directory | `ml-1m/` |
+| `run_final_experiments.py --output-dir PATH` | Writable parent for snapshot results and the shared validation lock; use the same directory for both runs | `outputs/milestone2/final/` |
+
+Put subcommand options after the subcommand. Quote paths containing spaces.
+Output paths are created when needed. See `--help` for each argument-taking
+command. `report_final_experiments.py`, `verify_final_results.py`, and
+`package_final_project.py` take no command-line options. The final reporter
+and verifier read the standard `outputs/milestone2/final/` location, so use
+that default for the documented end-to-end reproduction.
+
+The experiments use fixed research settings rather than unrestricted CLI
+hyperparameters. History lengths are 1, 5, 10, and full. Positive ratings are
+four or five stars. Weighted diffusion uses weights 1 and 2. The graph uses
+20 neighbours and at least three shared positive reference users. Node2vec's
+validation grid is `(p,q) = (1,1), (1,0.5), (1,2)`, with seeds 755-757,
+32 dimensions, ten walks of length 40, window five, five epochs, five negative
+samples, and one worker. Both exclusion conditions, `visible_only` and
+`full_pre_cutoff`, run automatically. Exact cutoffs and settings are described
+below and in [FINAL_EXPERIMENTS.md](docs/FINAL_EXPERIMENTS.md).
+
+These saved experiments are complete. Validation writes a selection lock before
+test scoring; rerunning it intentionally overwrites the lock and validation
+results. Keep the original exports if conducting a new study after viewing the
+test. Changes to the locked experiment module invalidate its source hash,
+including comment-only edits. To check existing outputs without retraining:
+
+```bash
+python verify_final_results.py
+```
+
 ## Structure
 
 ```text
-main.py                    # command-line entry point
+main.py                    # Milestone 1 descriptive analysis
+run_milestone2.py           # data audit, baseline evaluation, communities, analysis
+run_final_experiments.py    # expanded validation selection and locked final test
+report_final_experiments.py # figures and summaries from saved final results
+verify_final_results.py     # independent raw-data checks of saved results
+package_final_project.py   # source/documentation/result submission ZIP
 movielens_network/
 ├── data.py                # dataset loading and validation
 ├── analysis.py            # network summary statistics
 ├── milestone2_data.py    # global-time snapshots and target cohorts
 ├── milestone2_evaluation.py # validation recommenders and metrics
+├── milestone2_experiments.py # weighted diffusion, node2vec and paired statistics
+├── milestone2_communities.py # reference movie projection and Louvain communities
+├── milestone2_analysis.py  # baseline validation analysis
 ├── plots.py               # Figures 1 and 2
 ├── reporting.py           # Table 1 export
 └── utils.py               # shared helpers
@@ -262,19 +325,35 @@ these movies from the lists. This diagnostic helps explain the full-history
 increase, but cannot quantify how much of that increase comes from exclusions
 versus additional preference evidence.
 
-## Handoff after the validation review
+## Completed final experiment status and submission
 
-The validation baseline is ready for Karthik to reproduce using the three
-commands above. Next, compare binary diffusion with weighted seeds, then with
-both weighted seeds and weighted reference transitions. The proposed rating
-weights are 1 for four stars and 2 for five stars, with transitions normalized
-by outgoing weight sums. Keep user cohorts, history definitions, candidates,
-masks, fallback rules, and metrics fixed for those comparisons.
+The six-method validation and locked test experiments, weighted diffusion,
+node2vec, exclusion controls, and verification are complete. Results and figures
+are under `outputs/milestone2/final/`.
+[FINAL_RESULTS_HANDOFF.md](docs/FINAL_RESULTS_HANDOFF.md) summarizes the final
+findings. The earlier validation review above and
+[HANDOFF.md](docs/HANDOFF.md) document the baseline and original work plan.
 
-Record method definitions and any selected settings using validation before
-running final test scoring. Weighted variants, test scoring, and node2vec remain future work.
-The community analysis and graph export are available below.
+Generate the required code archive with:
 
+```bash
+python package_final_project.py
+```
+
+The archive is named `team_11_project_code.zip` and is written to
+`Final Project Deliverables/` beside the repository directory. It includes
+Git-visible source, documentation, and derived results, including uncommitted
+non-ignored files. Raw MovieLens data, local embedding caches, virtual
+environments, and Git internals are excluded. Regenerate it after final changes
+and include the final IEEE report as the separate report deliverable.
+
+The current Git version contains the original six-method results. The supplied
+report also describes a post-presentation cosine pruning control, including
+`run_pruning_ablation.py`, Table II, and Figure 5. That script and its follow-up
+result exports are currently absent from this checkout. Add the reproducible
+follow-up code, per-user results, paired intervals, and verification before
+claiming the submitted code reproduces all report results. The package command
+can validate ZIP integrity, but cannot establish coverage of missing experiments.
 
 ## Movie communities and node2vec graph export
 

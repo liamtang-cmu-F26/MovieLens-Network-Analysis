@@ -26,6 +26,7 @@ def main():
     for name in ['validation','test']:
         m = pd.read_csv(OUT/name/'metrics.csv',dtype={'history_length':str},keep_default_na=False)
         m = m.loc[m.method.ne('node2vec') | m.embedding_setting.eq(setting)]
+        # Average seed-level macro metrics for plots; do not pool seeds as extra users.
         mean = m.groupby(['method','history_length','exclusion_condition'])[['precision_at_10','recall_at_10','fallback_users']].mean().reset_index()
         data[name] = mean
         per_user=pd.read_csv(OUT/name/'per_user.csv',dtype={'history_length':str,'embedding_seed':str},keep_default_na=False)
@@ -68,6 +69,7 @@ def main():
     fig.savefig(FIG/'test_paired_differences.png',dpi=200,bbox_inches='tight',pad_inches=.15);plt.close(fig)
     popularity=pd.read_csv(OUT/'test/recommendation_popularity.csv',dtype={'history_length':str})
     popularity_columns=['recommendation_slots','unique_recommended_movies','catalog_coverage','mean_positive_reference_degree']
+    # Compute coverage within each saved seed run, then average those coverages.
     full=popularity.loc[popularity.history_length.eq('full')&popularity.exclusion_condition.eq('visible_only')].groupby('method')[popularity_columns].mean().reindex(LABELS)
     fig,axes=plt.subplots(1,2,figsize=(13,5),layout='constrained')
     x=np.arange(6)

@@ -31,6 +31,7 @@ def build_movie_graph(
     movies = pd.Index(sorted(reference["movie_id"].unique()), name="movie_id")
     positive = reference.loc[reference["rating"].ge(4)]
     users = pd.Index(sorted(positive["user_id"].unique()))
+    # Rows are positive reference users; columns retain all reference-rated movies.
     incidence = sparse.csr_matrix(
         (np.ones(len(positive)), (
             users.get_indexer(positive["user_id"]),
@@ -49,6 +50,7 @@ def build_movie_graph(
         counts = row.data[supported]
         weights = counts / np.sqrt(degrees[col] * degrees[other])
         order = np.lexsort((movies.to_numpy()[other], -weights))[:neighbors]
+        # An undirected edge survives either endpoint's selection (top-k union).
         for index in order:
             graph.add_edge(
                 int(movie_id), int(movies[other[index]]),
@@ -107,6 +109,7 @@ def analyze_communities(
                 np.array([labels[node] for node in active_nodes]),
             ),
         })
+    # Report the fixed first seed, rather than choosing the highest modularity run.
     labels = partitions[0]
     nodes = data.movies.set_index("movie_id").loc[list(graph.nodes), ["title", "genres"]].copy()
     nodes["positive_reference_degree"] = positive_degree

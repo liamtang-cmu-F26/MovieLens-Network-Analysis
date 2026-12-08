@@ -44,6 +44,7 @@ class Snapshot:
 
 def select_target_users(ratings: pd.DataFrame, seed: int = SPLIT_SEED) -> pd.Index:
     """Reserve a fixed user-level holdout independent of input row order."""
+    # Sort before shuffling so row order cannot change the fixed user assignment.
     user_ids = np.sort(ratings["user_id"].unique())
     shuffled = np.random.default_rng(seed).permutation(user_ids)
     reference_count = int(REFERENCE_FRACTION * len(user_ids))
@@ -62,7 +63,9 @@ def build_snapshot(
 
     is_target = ratings["user_id"].isin(target_users)
     is_before = ratings["timestamp"].lt(cutoff)
+    # Reference training excludes every target user and every event at/after the cutoff.
     reference = ratings.loc[~is_target & is_before]
+    # Any reference-rated movie is a candidate, even if it has no positive edges.
     candidates = pd.Index(reference["movie_id"].unique(), name="movie_id").sort_values()
 
     history = ratings.loc[is_target & is_before]
@@ -76,6 +79,7 @@ def build_snapshot(
         in_window & ratings["user_id"].isin(users_with_history) & ratings["rating"].ge(4)
     ]
     eligible = positives.loc[positives["movie_id"].isin(candidates)]
+    # Later labels select the offline cohort once, then stay fixed across histories.
     cohort = pd.Index(eligible["user_id"].unique(), name="user_id").sort_values()
     target_history = history.loc[history["user_id"].isin(cohort)].sort_values(
         ["user_id", "timestamp", "movie_id"]
