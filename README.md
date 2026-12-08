@@ -347,13 +347,11 @@ non-ignored files. Raw MovieLens data, local embedding caches, virtual
 environments, and Git internals are excluded. Regenerate it after final changes
 and include the final IEEE report as the separate report deliverable.
 
-The current Git version contains the original six-method results. The supplied
-report also describes a post-presentation cosine pruning control, including
-`run_pruning_ablation.py`, Table II, and Figure 5. That script and its follow-up
-result exports are currently absent from this checkout. Add the reproducible
-follow-up code, per-user results, paired intervals, and verification before
-claiming the submitted code reproduces all report results. The package command
-can validate ZIP integrity, but cannot establish coverage of missing experiments.
+The repository also includes the post-presentation cosine pruning control
+reported in Table II and Figure 5. Its script, 7,704 per-user records, summaries,
+paired intervals, and verification are under `run_pruning_ablation.py` and
+`outputs/milestone2/final/pruning_ablation/`. Reproduction and report checks
+are described in the final section below.
 
 ## Movie communities and node2vec graph export
 
@@ -376,3 +374,30 @@ starting choices. Genre descriptions and modularity are exploratory.
 
 [Community figure](outputs/milestone2/communities/validation/figure_movie_communities.png)
 and [summary table](outputs/milestone2/communities/validation/community_summary.csv).
+
+## Final report and exploratory pruning comparison
+
+The IEEE report, its editable LaTeX source and figures are documented in
+[report/README.md](report/README.md). The final report PDF is
+`report/output/team_11_final_report.pdf`.
+
+Run `python run_pruning_ablation.py` from this directory to reproduce the
+post-presentation graph-support control. It has no command-line parameters:
+it deliberately fixes the existing test cutoff, cohort, catalog, four histories,
+two masks, tie rule and fallback. It compares full cosine, support of at least
+three shared positive users, and support plus top-20 neighbor union under the
+same cosine scorer. This is exploratory, not a retuned main model and not a
+node2vec refit. It saves metrics, per-user results, paired intervals and checks
+under `outputs/milestone2/final/pruning_ablation/`.
+
+Run `python report/build_figures.py` to regenerate report figures and numeric
+tables from the saved CSVs; no models are refitted. The original validation
+selection and final-test exports remain unchanged. Package the current commented
+source and documentation with `python package_final_project.py`.
+
+For the optional PDF audit, install `report/requirements-report.txt` and run
+`python report/verify_report.py`. Its `--pdf PATH` option selects an existing
+report PDF (default `report/output/team_11_final_report.pdf`).
+`--log PATH` optionally selects an existing LaTeX log to check build warnings.
+The pruning runner and report figure builder take no command-line parameters.
+See [report/README.md](report/README.md) for LaTeX compilation instructions.

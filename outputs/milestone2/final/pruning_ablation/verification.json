@@ -1,0 +1,27 @@
+{
+  "exploratory": true,
+  "trigger": "Final presentation feedback; computed after the locked test was inspected",
+  "scorer": "unchanged sum of binary-positive seed cosine rows",
+  "graphs": {
+    "full_cosine": {
+      "edges": 3390329,
+      "active_movies": 3450
+    },
+    "support3_only": {
+      "edges": 1898327,
+      "active_movies": 3115
+    },
+    "top20_support3": {
+      "edges": 50040,
+      "active_movies": 3115
+    }
+  },
+  "users": 321,
+  "catalog": 3606,
+  "all_histories_and_both_masks": true,
+  "full_cosine_exactly_reproduces_saved_rankings": true,
+  "full_history_masks_identical": true,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 755,
+  "limitations": "Graph support ablation for cosine scoring; not an unpruned node2vec refit and not a causal decomposition of embedding error."
+}

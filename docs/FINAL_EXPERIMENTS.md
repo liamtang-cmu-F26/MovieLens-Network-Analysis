@@ -124,6 +124,23 @@ metadata preserves the graph exporter's source-byte hashes as provenance.
 Offline positive ratings do not identify relevance for unrated films. The
 MovieLens 1M sample is historical and selective. Graph pruning limits node2vec
 coverage. Only a small embedding grid is explored, and neither degree-preserving
-null tests nor graph-threshold sensitivity were performed. Genre communities
+null tests nor graph-threshold sensitivity were performed in the original locked study. Genre communities
 are descriptive, multi-label and partly seed-dependent; they do not prove
 causal preferences. These limits should remain in the presentation/report.
+
+## Post-presentation pruning control (December 7)
+
+`python run_pruning_ablation.py` performs a separate exploratory test prompted by
+presentation feedback. It holds cosine scoring, seed construction, users,
+catalog, labels, ties, masks and fallback fixed while comparing full positive
+cosine edges, shared-user support at least three, and support plus the top-20
+neighbor union. It evaluates all four histories and both masks. Full cosine
+exactly reproduces every saved original item-cosine ranking. The primary lock
+and original results are untouched. This is not an unpruned node2vec refit.
+
+Outputs are under `final/pruning_ablation/`: metrics, per-user top tens,
+10,000-resample paired-user intervals, and verification/configuration.
+Full-history visible-only precision is 21.18%, 21.18%, and 21.43%; pruned-minus-full
+precision is +0.25 pp with interval [-0.75, 1.28]. This does not establish an
+improvement. Active movie counts are 3,450, 3,115, and 3,115 respectively.
+`report/` contains the final IEEE report source, figures and reproduction notes.

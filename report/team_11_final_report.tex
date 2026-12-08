@@ -1,0 +1,235 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,cite,url}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\title{Network-Aware Movie Recommendation with MovieLens:\\Communities, Diffusion, and Graph Embeddings}
+\author{\IEEEauthorblockN{Liam Tang and Karthik Sridhar}
+\IEEEauthorblockA{Carnegie Mellon University\\18-755: Networks in the Real World, Team 11\\
+liamtang@andrew.cmu.edu, ksridha2@andrew.cmu.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Movie recommendation must balance limited preference information with a large catalog. We study whether movie-network structure improves top-ten recommendations on MovieLens 1M. Reference users train a bipartite rating network and a movie-similarity projection; separate target users supply one, five, ten, or all earlier ratings. Global time cutoffs separate training, validation, and test labels. We compare popularity, item cosine, binary diffusion, two weighted diffusion variants, and validation-selected node2vec embeddings. On 321 test users, full-history Precision@10 is 21.18\% for item cosine, 20.62\% for binary diffusion, and 4.01\% for node2vec. The primary embedding-versus-cosine difference is $-17.18$ percentage points, with a paired-user 95\% interval of $[-19.62,-14.86]$. Eight descriptive communities reveal recognizable audience patterns, while wider recommendation coverage does not imply higher relevance. An exploratory pruning control preserves cosine accuracy. The results favor strong similarity baselines and separate network interpretability from predictive performance.
+\end{abstract}
+\begin{IEEEkeywords}
+MovieLens, recommendation, bipartite networks, resource diffusion, node2vec, community detection
+\end{IEEEkeywords}
+
+\section{Introduction and Motivation}
+Movie platforms need to recommend a small number of relevant films from a much larger catalog. A new or lightly observed user offers little evidence about personal taste. Popularity provides a useful default, but repeatedly recommending broadly successful films may miss individual interests. A movie network offers another source of evidence: films can be related through the audiences that like them, even when their titles or genres differ.
+
+We examine two questions that should be evaluated separately. First, does the network reveal interpretable groups of films? Second, do scoring methods based on that network improve recommendations when a user's visible history is restricted? A graph that produces recognizable communities need not be a good ranking model. Similarly, a model that recommends a wider range of films need not recommend films that are more relevant to each person.
+
+Using MovieLens 1M~\cite{harper}, we compare popularity, item-based cosine scoring, resource diffusion, rating-weighted diffusion, and node2vec embeddings. Our contribution is a controlled empirical comparison rather than a new recommendation algorithm. We hold users, future labels, and the candidate catalog fixed within each evaluation snapshot; distinguish information used to score preferences from information used to exclude seen films; and report both successful and unsuccessful methods. We also interpret communities and perform a follow-up graph-pruning control motivated by presentation feedback.
+
+The main finding is that item cosine provides the strongest full-history precision among the six original methods. The selected node2vec configuration performs substantially worse, despite recommending a broader and less popular set of films. Weighting four- and five-star ratings changes some recommendations but does not establish a precision improvement. These observations motivate careful baseline design and evaluation before adopting a more complex graph model.
+
+\section{Previous Work and Project Context}
+Cold-start recommendation concerns missing evidence about users or items, but these are different problems. Schein \emph{et al.}~\cite{schein} combine collaborative and content information to recommend items that have not been rated, and emphasize how evaluation methodology changes the practical meaning of a result. Our experiment instead restricts the visible history of established users and ranks films already present in a reference catalog. Thus it studies \emph{simulated limited-history recommendation}, not genuinely unseen users or unrated new items. It uses no content features. This distinction limits the cold-start claim, while connecting our masking control and strong popularity baseline to the broader concern that an evaluation should match the information available in deployment.
+
+Item-based collaborative filtering estimates relationships between items from observed user behavior~\cite{sarwar}. Our item-cosine baseline uses positive-rating audience overlap and sums similarities to the target's visible liked films; it does not predict continuous star ratings. Zhou \emph{et al.}~\cite{zhou} use resource allocation on bipartite networks to construct a weighted projection for recommendation. We apply the corresponding movie--user--movie flow and compare two simple uses of rating strength: changing only the target's initial resource, and additionally changing reference-network transitions. These variants separate preference intensity from transition weighting rather than treating every weighted model as one intervention.
+
+Node2vec~\cite{grover} learns continuous node representations from biased random walks that interpolate between different notions of graph neighborhood. We test whether those representations, combined into a target-user profile, improve ranking over direct similarity and diffusion. Louvain community detection~\cite{blondel} supplies a complementary descriptive analysis through weighted modularity optimization. We use genres only to interpret the resulting communities, not to train embeddings or recommend movies. Unlike a claim that network structure is uniformly beneficial, our design permits interpretable communities and weak embedding accuracy to coexist. The MovieLens documentation and dataset history~\cite{harper,mlreadme} also place the analysis in a historical, selectively observed rating environment rather than a contemporary online experiment.
+
+\section{Data and Evaluation Protocol}
+\subsection{Dataset and Global Time Boundaries}
+The local MovieLens 1M ratings file contains 1,000,209 timestamped ratings from 6,040 users and 3,706 distinct rated movies. The movie metadata file includes additional titles without ratings; the distinction prevents interpreting a metadata count as the observed rating catalog. Ratings of four or five stars are treated as positive preferences. Lower ratings contribute to seen-film exclusion but do not supply positive recommendation seeds. The dataset was collected from users with at least 20 ratings~\cite{mlreadme}, reinforcing that our restricted-history users are not true newcomers.
+
+We reserve a fixed 30\% of user IDs as targets using seed 755; the remaining 70\% are reference users. User assignment precedes temporal filtering. Every model is trained only from reference-user ratings strictly before its cutoff. Target-user histories never enter graph construction, community detection, or embedding fitting.
+
+The validation cutoff is December 2, 2000, 14:52:18 UTC, and validation labels lie in the half-open window ending December 29, 2000, 23:43:34 UTC. The final test uses the latter cutoff and all subsequent ratings as its label window. These are dates in the historical dataset, not project deadlines. Validation contains 552,830 earlier reference ratings from 3,782 active reference users; test contains 625,277 from 4,208. Different active reference counts reflect when assigned reference users began rating, not a changed user split.
+
+\subsection{Fixed Cohorts, Histories, and Labels}
+A target is eligible if it has at least ten pre-cutoff ratings and at least one later positive in the reference-rated catalog. This produces 142 validation users with 3,063 eligible later likes and 321 test users with 13,590. Test excludes 12 later positive ratings outside its candidate catalog. The candidate sets contain 3,588 validation movies and 3,606 test movies, including films rated by reference users only at low star values.
+
+For every eligible user, visible history consists of the first 1, 5, or 10 earlier ratings, or the full earlier history, sorted by timestamp and then movie ID. The same users and later labels appear at every history length within a snapshot. Consequently, changes across histories reflect changes in available scoring information and masks rather than a changing evaluation population. The full-history test condition contains 79,687 earlier target ratings.
+
+This design is stricter than the initial milestone's per-user split: it prevents reference training from using events beyond a target's global evaluation boundary. Earlier milestone scores are therefore not directly comparable to the final scores. Cohort eligibility depends on future positive activity for offline measurement; it is not a proposed rule for choosing users in a deployed recommender.
+
+\subsection{Seen-Film Exclusion and Ranking}
+Under \texttt{visible\_only}, all visible ratings, including dislikes, are excluded from recommendations. A second condition, \texttt{full\_pre\_cutoff}, uses identical scores and later labels but excludes every earlier rating, including ratings hidden from the scorer. This control measures the value of additional seen-item information; that information cannot be assumed available when the actual observed history is short. Full-history rankings must match exactly across conditions.
+
+Every method ranks the same snapshot-specific catalog and recommends ten distinct, unmasked movies. Scores are ordered descending, with ascending MovieLens ID breaking ties. If a personalized method has no usable seed or profile, or no positively scored unseen candidate, it uses the same condition-specific popularity fallback. Node2vec cannot rank movies without learned vectors unless fallback is triggered. These rules make apparent short-history performance interpretable as a mixture of personalization and fallback rather than a pure test of the personalized scorer.
+
+\section{Network Construction and Recommendation Methods}
+\subsection{Bipartite and Movie Networks}
+Let $B\in\{0,1\}^{n_r\times m}$ be the reference-user--movie incidence matrix, with $B_{ui}=1$ when reference user $u$ rated movie $i$ at least four stars before the cutoff. Let $d_i=\sum_uB_{ui}$ and $d_u=\sum_iB_{ui}$, and let $D_m,D_r$ be the corresponding diagonal degree matrices. Inverses of zero degree or strength are defined as zero. For a target, $s$ is a binary row vector indicating usable, visibly liked movies. We compare the following scorers.
+
+\subsection{Popularity and Item Cosine}
+Popularity ranks movies by $d_i$. Item cosine uses
+\begin{equation}
+C=D_m^{-1/2}B^{\mathsf T}BD_m^{-1/2},\qquad f_{\mathrm{cos}}=sC.
+\end{equation}
+This compares binary positive-rating audiences rather than mean-centered ratings. A movie liked by many of the same reference users as a target's liked films receives a higher score. The full projection is retained for the original baseline; self-similarity cannot recommend a visible seed because that film is masked.
+
+\subsection{Binary and Weighted Resource Diffusion}
+The binary diffusion score is
+\begin{equation}
+f_{\mathrm{bin}}=sD_m^{-1}B^{\mathsf T}D_r^{-1}B.
+\end{equation}
+Resource first leaves each liked movie through its reference-user neighbors, normalized by movie degree. Each reached user then distributes received resource among their liked films, normalized by user degree. This flow conserves total resource before masking when inputs have usable degree. For example, a liked film supplies evidence about other films liked by its audience, without allowing the already-seen starting film to appear in the final list.
+
+For weighted seeds, define $z_i=r_i-3$ for visible ratings $r_i\geq4$, and zero otherwise. A five-star rating therefore has weight two and a four-star rating weight one. The first variant replaces $s$ with $z$ in (2), leaving reference transitions binary. The second uses a weighted reference incidence $W_{ui}=r_{ui}-3$ for positive reference ratings and its strength diagonals $S_m,S_r$:
+\begin{equation}
+f_{\mathrm{weighted}}=zS_m^{-1}W^{\mathsf T}S_r^{-1}W.
+\end{equation}
+These variants test different mechanisms. A stronger target preference can matter even when audience connections are unchanged; weighted transitions additionally alter how resource passes through those audiences.
+
+\subsection{Pruned Projection and Communities}
+For community detection and node2vec, we remove self-loops, require at least three shared positive reference users for an edge, retain each film's top 20 eligible cosine neighbors, and symmetrize by union. Thus final undirected degree can exceed 20. Edge weights remain the original cosine values. The validation graph has 49,129 undirected edges, 3,072 connected movies, and 516 isolates. The test graph has 50,040 edges, 3,115 connected movies, and 491 isolates. Each snapshot has one nontrivial connected component plus isolates.
+
+Weighted Louvain uses resolution 1, threshold $10^{-7}$, and reported seed 755. Isolates remain in the node export with community ID $-1$ but are excluded from Louvain and stability comparisons. We repeat community detection with seeds 756 and 757 and compare membership with adjusted Rand index (ARI). Genres and high-strength representative films describe the groups after fitting. Community IDs are local to a snapshot and do not imply correspondence between validation and test groups.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{communities.pdf}
+\caption{Validation movie communities. Sizes refer to all 3,072 connected movies. Heatmap entries are the percentage of movies in each group carrying a genre label. Genres overlap, so row totals may exceed 100\%. No genre labels entered graph training.}
+\label{fig:communities}
+\end{figure*}
+
+\subsection{Weighted Node2vec and Validation Selection}
+For previous node $t$, current node $v$, and candidate next node $x$, walk probability is proportional to $w_{vx}\alpha_{pq}(t,x)$, where
+\begin{equation}
+\alpha_{pq}(t,x)=\begin{cases}1/p,&x=t,\\1,&x\text{ is adjacent to }t,\\1/q,&\text{otherwise.}\end{cases}
+\end{equation}
+We generate ten walks per active movie, each of length 40, and fit 32-dimensional skip-gram embeddings with window five, five epochs, five negative samples, and one worker. We use seeds 755, 756, and 757. Isolates receive no embedding. Learned vectors are unit normalized; a target profile is the average of the available vectors of visibly liked movies, renormalized to unit length. Candidate scores are cosine similarity to that profile. Ratings below four, genres, and community labels do not enter this model.
+
+The predeclared grid is $(p,q)\in\{(1,1),(1,0.5),(1,2)\}$. Validation selects the equal mean Precision@10 across four histories and three seeds under visible-only exclusion. The three setting scores are 2.17\%, 2.17\%, and 2.25\%, respectively, after rounding. The inward-biased setting $(1,2)$ is locked before final test accuracy. A fresh test reference graph and its embeddings are fitted at the test cutoff. We retain all three training seeds rather than selecting the best seed on test. This small search does not support a claim about all possible embedding configurations.
+
+\subsection{Metrics and Statistical Comparison}
+For user $u$, let $R_u$ be the ten recommended movies and $L_u$ the eligible later liked films. We report macro averages of
+\begin{equation}
+P_u@10=\frac{|R_u\cap L_u|}{10},\qquad
+R_u@10=\frac{|R_u\cap L_u|}{|L_u|}.
+\end{equation}
+Recall is computed per user before averaging; it is not precision multiplied by one common factor. The predeclared primary contrast is full-history, visible-only node2vec minus item-cosine precision. For node2vec, each user's metric is first averaged across the three fits. We then bootstrap paired users 10,000 times with seed 755 and report percentile 95\% intervals. Seeds are not counted as independent users. Other method contrasts and controls are exploratory and have no multiple-comparison correction. These intervals condition on one dataset, user split, and time snapshot.
+
+\section{Results and Real-World Interpretation}
+\subsection{Recognizable Communities with Variable Boundaries}
+The validation graph yields eight communities with weighted modularity 0.568. Figure~\ref{fig:communities} shows large mixed drama groups alongside more specific clusters. Community C4 contains 299 movies, 74\% labeled horror; C5 contains 286 movies, 64\% labeled children's; and C6 contains 257 movies, with 53\% action and 51\% science fiction. Representative high-strength movies include \emph{Halloween II} in C4, \emph{Cinderella} in C5, and \emph{The Empire Strikes Back} and \emph{The Matrix} in C6. These are labels of shared-audience patterns, not claims that a genre determines an individual's preference.
+
+All three Louvain seeds yield eight groups, but ARI against seed 755 is 0.565 and 0.638 for the other runs. The stable group count therefore conceals meaningful membership variation. Modularity is descriptive here: we did not compare it with degree-preserving null networks. The test partition also has eight groups and modularity 0.572, but its numerical labels should not be matched directly to the validation labels. Communities could support catalog exploration or explanations of shared audience interests; the next experiments show why that interpretability alone is insufficient evidence of ranking quality.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{accuracy.pdf}
+\caption{Original six-method test comparison on 321 users under visible-only exclusion. Users and later labels are fixed across history lengths. Node2vec points average three training seeds. The discrete history categories are not equally spaced amounts of information; lines guide the eye.}
+\label{fig:accuracy}
+\end{figure*}
+
+\subsection{Accuracy Favors the Similarity Baseline}
+Table~\ref{tab:metrics} gives the full-history test results. Item cosine achieves 21.18\% Precision@10, compared with 18.19\% for popularity and 20.62\% for binary diffusion. The cosine-minus-popularity precision difference is 2.99 percentage points (pp), with exploratory paired interval $[1.74,4.27]$. This is useful personalization beyond a broad popularity default in this offline setting. Recall for cosine and binary diffusion is nearly equal, although the user-weighted denominators mean the rankings of precision and recall need not coincide.
+
+\begin{table}[t]
+\caption{Full-history original test results (321 users)}
+\label{tab:metrics}\centering
+\begin{tabular}{lrr}\toprule
+Method & Precision@10 (\%) & Recall@10 (\%)\\\midrule
+% BEGIN GENERATED metrics
+Popularity & 18.19 & 5.98 \\
+Item cosine & 21.18 & 6.96 \\
+Binary diffusion & 20.62 & 6.97 \\
+Weighted seeds & 20.62 & 7.07 \\
+Weighted transitions & 20.31 & 7.09 \\
+node2vec & 4.01 & 1.78 \\
+% END GENERATED metrics
+\bottomrule\end{tabular}
+\end{table}
+
+Node2vec achieves only 4.01\% precision and 1.78\% recall. Its primary precision difference from item cosine is $-17.18$ pp, with interval $[-19.62,-14.86]$. Across training seeds, full-history precision ranges from 3.77\% to 4.21\%, with sample standard deviation 0.22 pp. The gap is therefore much larger than the observed variation among these three fits. It demonstrates failure of this selected graph-and-profile pipeline on this task, not a universal failure of node2vec or graph representation learning.
+
+The visible-history curves in Fig.~\ref{fig:accuracy} are not uniformly increasing. Item cosine precision is 8.10\%, 8.50\%, 9.35\%, and 21.18\% across the four histories, while node2vec falls from 5.99\% at one rating to 4.01\% at full history. More observed ratings both change the preference profile and exclude more earlier films. They do not guarantee a better embedding profile; equally averaging liked-film vectors may blur distinct interests. This is a plausible explanation, not a measured causal result.
+
+\subsection{Rating Weights Do Not Establish a Precision Gain}
+Weighted seeds and binary diffusion both yield 20.62\% precision. Their paired difference is 0.00 pp with interval $[-0.28,0.28]$, even though individual recommendation lists can change. Adding weighted transitions reduces precision by 0.31 pp relative to weighted seeds, with interval $[-0.81,0.19]$. Both intervals include zero. Full-history recall rises from 6.97\% for binary diffusion to 7.07\% for weighted seeds and 7.09\% for weighted transitions, but the corresponding paired recall intervals also include zero. We therefore do not interpret the small point-estimate increases as a demonstrated improvement. More elaborate use of star intensity would need a new validation study.
+
+\subsection{Fallback and Seen-Item Information Matter}
+At one visible rating, 129 of the 321 test users have no usable positive reference seed and use popularity fallback for the incidence-based personalized scorers. At five ratings this falls to seven users, and at ten or full history it is zero. In validation, the corresponding counts are 63, four, zero, and zero out of 142. Limited history can thus prevent personalization even when the system has a large reference graph. Reported short-history averages should not be read as outcomes for users who all received personalized recommendations.
+
+Figure~\ref{fig:mask} changes only the seen-film mask. With one visible rating, item cosine precision rises from 8.10\% to 15.79\% when hidden earlier ratings are also masked, a 7.69 pp difference. At ten ratings it rises from 9.35\% to 19.69\%. The scorer has learned no additional preferences in this control. It simply avoids recommending films the evaluator knows were already rated. At full history every method and seed produces identical rankings, fallbacks, and metrics across masks. This exact check is important because a mismatch would indicate an implementation error rather than a meaningful model effect.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{mask_control.pdf}
+\caption{Change in test precision when full pre-cutoff seen-film exclusion replaces visible-only exclusion. Scores and later labels stay fixed. The control supplies extra historical information solely to the mask; it is not an improvement in preference learning.}
+\label{fig:mask}
+\end{figure}
+
+\subsection{Catalog Breadth and Popularity}
+At full history, item cosine recommends 178 distinct movies across users, covering 4.94\% of the 3,606-film catalog. Binary diffusion covers 3.13\%, popularity 2.72\%, and node2vec an average of 10.88\% across seeds. Node2vec recommendations also have a much lower mean positive reference-user count: approximately 105, versus 1,095 for cosine and 1,287 for popularity. Figure~\ref{fig:coverage} summarizes this trade-off.
+
+These measures describe recommendation output, not user satisfaction, fairness, novelty to a particular person, or exposure in an online system. In particular, recommending more distinct films is not itself a success when precision and recall are much lower. A production objective might explicitly value discovery, but that trade-off would require additional relevance judgments or an online experiment rather than assuming coverage substitutes for relevance.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{coverage.pdf}
+\caption{Full-history recommendation coverage and popularity. Labels Seeds and Transitions denote the weighted diffusion variants. Node2vec summaries average the three seed runs separately; catalog coverage is not computed by pooling their recommendations. Popularity counts positive reference users per recommended film.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Exploratory Pruning Control}
+The original embedding comparison changes both scoring representation and graph support: item cosine uses the full projection, whereas node2vec uses a pruned graph. In response to presentation feedback, we perform an exploratory follow-up after examining the locked test. We hold the cosine scoring rule fixed and compare (i) every positive cosine edge, (ii) only edges supported by at least three shared positive reference users, and (iii) that support threshold plus the top-20 neighbor union. Target seeds, catalog, users, future labels, tie rules, fallback, and both masks are unchanged. No test result selects a new final model.
+
+\begin{table}[t]
+\caption{Pruning control: full-history visible-only cosine scoring}
+\label{tab:pruning}\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Graph & Edges & Active & P@10 & R@10\\
+ & & movies & (\%) & (\%)\\\midrule
+% BEGIN GENERATED pruning
+No pruning & 3,390,329 & 3,450 & 21.18 & 6.96 \\
+Support $\geq3$ & 1,898,327 & 3,115 & 21.18 & 6.96 \\
+Support + top-20 & 50,040 & 3,115 & 21.43 & 7.69 \\
+% END GENERATED pruning
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:pruning} shows that support filtering reduces active movies from 3,450 to 3,115, while the top-20 union further reduces edge count without introducing additional isolates. The full projection has 3,390,329 undirected positive-weight edges; the final pruned graph retains 50,040. Thus the two pruning steps have different consequences for support and density.
+
+Full-history precision is 21.18\% without pruning, 21.18\% with support filtering alone, and 21.43\% with both steps. Pruned-minus-full precision is $+0.25$ pp with exploratory interval $[-0.75,1.28]$; recall changes by $+0.73$ pp with interval $[-0.15,1.86]$. Neither interval establishes an improvement. Figure~\ref{fig:pruning} shows the four visible-history conditions. Under full pre-cutoff masking, pruning changes the ten-rating cosine result from 19.69\% to 17.76\%, illustrating that its effect also depends on the information regime.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{pruning.pdf}
+\caption{Exploratory pruning control with an unchanged cosine scorer, fixed test cohort, and visible-only exclusion. The no-pruning and support-only curves nearly coincide. This diagnostic was computed after presentation and does not replace the predeclared six-method test comparison.}
+\label{fig:pruning}
+\end{figure}
+
+The no-pruning implementation exactly reproduces all saved item-cosine recommendation lists across four histories and both masks. This check anchors the follow-up to the original evaluation. The retained cosine accuracy suggests that this graph can support useful direct neighborhood scoring; losing edges alone is not sufficient to explain the entire observed embedding gap. However, this is \emph{not} a matched node2vec refit on the full graph. Walk distributions and representation learning may respond differently to pruning, so the causal contribution of pruning to node2vec's error remains unresolved. A full embedding-by-pruning factorial study is a future experiment, not a result claimed here.
+
+\section{Reproducibility, Limitations, and Future Work}
+\subsection{Implementation and Verification}
+The project is implemented in Python using NumPy, SciPy, pandas, NetworkX, and Gensim. The saved main configuration records Python 3.12, NumPy 2.5.4, pandas 2.3.3, NetworkX 3.7, and Gensim 4.4.0; exact versions, cutoffs, seeds, and hashes accompany each snapshot. Sparse matrix operations implement the incidence scorers. Weighted second-order walks are implemented directly and skip-gram is fitted with Gensim. One worker and a stable hash function support reproducible training.
+
+Independent checks cover 15,904 validation records and 20,544 test records: complete cohorts and model combinations, user/time separation, catalog membership, distinct top tens, masks, recomputed hits and denominators, shared fallback rankings, diffusion resource conservation, baseline ranking reproduction, and full-history equality. Aggregate CSVs are recomputed from per-user exports. The follow-up adds 7,704 pruning-control records, with exact no-pruning ranking reproduction and full-history mask equality. Figures and tables in this report are generated from those saved exports.
+
+The code archive includes source comments and a README describing installation, commands, dependencies, and allowed parameters. Original final-model reproduction runs validation, then locked test, then reporting and verification. The separate \texttt{run\_pruning\_ablation.py} command reproduces the exploratory control without modifying the locked settings. Raw MovieLens data and local embedding caches are excluded from redistribution; the README links to the official dataset. Hash portability normalization changes line endings only, not model definitions or saved results.
+
+\subsection{Scope of the Evidence}
+First, positive ratings identify observed likes, but an unrated film has unknown relevance. Precision and recall therefore measure recovery of later observed positives, not a complete preference ground truth. There is no logged recommendation exposure or randomized intervention, so offline results do not establish an online engagement gain.
+
+Second, MovieLens 1M is historical and selectively sampled. Target eligibility requires past activity and later likes, and histories are artificially restricted among established users. The experiment cannot establish performance for users with genuinely no history or for new items outside the reference catalog. Following the distinction emphasized in cold-start research~\cite{schein}, content or onboarding information would be needed to investigate those cases directly.
+
+Third, the embedding experiment uses a small grid, three seeds, one profile aggregation rule, and one graph construction. Degree thresholds remove some films and random-walk contexts may emphasize structural relationships that do not match top-ten future-like retrieval. Our control isolates graph support for cosine scoring but not its interaction with embedding training. Recency-weighted or interest-specific profiles, content features for unsupported films, and matched pruned/unpruned embedding fits are concrete next steps. They require validation before a new held-out test, since the current test has already been inspected.
+
+Fourth, community interpretations are descriptive. Genres are overlapping labels, optimization seeds change boundaries, and modularity was not tested against a degree-preserving null model. A useful extension would compare community concentration with such null graphs and assess stability across resampled reference users and time periods. Finally, paired intervals condition on one cohort and snapshot and do not capture uncertainty across datasets or deployment settings.
+
+\balance
+\section{Conclusion}
+Movie networks provide interpretable audience structure, but the usefulness of that structure depends on the task and scoring rule. In the original six-method comparison, item cosine achieves the best full-history precision, binary diffusion is competitive, and simple rating weights do not establish an improvement. The selected node2vec pipeline underperforms substantially despite broader catalog coverage. A post-presentation control retains cosine accuracy after severe pruning, while leaving the effect of pruning on embedding training open.
+
+The practical implication is to evaluate a strong, inexpensive similarity baseline before adopting embeddings, and to report exactly which histories and seen-item information are available. Interpretable communities can complement recommendation explanations and discovery interfaces, but they should be judged separately from predictive accuracy. Future work should study genuine new users, unsupported items, recency, and matched graph-support experiments with a newly reserved test window.
+
+\section{Contributions and Lessons Learned}
+Liam Tang led data preparation, the global-time protocol and target cohorts, reference-network construction, and community detection and interpretation. Karthik Sridhar led the recommendation scorers, weighted diffusion variants, graph embeddings, expanded evaluation and verification, and the exploratory pruning control. Both contributions were brought together in the final presentation and analysis.
+
+The project taught us to define the information boundary before comparing models. Fixing users and later labels made differences interpretable; separating score inputs from exclusion masks exposed an important evaluation effect. We also learned that a stable number of communities does not imply stable memberships, that wider recommendations need not be more relevant, and that a negative embedding result can be useful when supported by strong baselines and transparent checks. The follow-up pruning control further showed why changing one component at a time is more informative than attributing a multi-component model gap to a single cause.
+
+\begin{thebibliography}{7}
+\bibitem{harper} F. M. Harper and J. A. Konstan, ``The MovieLens datasets: History and context,'' \emph{ACM Trans. Interact. Intell. Syst.}, vol. 5, no. 4, Art. 19, pp. 1--19, 2015, doi: 10.1145/2827872.
+\bibitem{schein} A. I. Schein, A. Popescul, L. H. Ungar, and D. M. Pennock, ``Methods and metrics for cold-start recommendations,'' in \emph{Proc. ACM SIGIR}, 2002, pp. 253--260, doi: 10.1145/564376.564421.
+\bibitem{sarwar} B. Sarwar, G. Karypis, J. Konstan, and J. Riedl, ``Item-based collaborative filtering recommendation algorithms,'' in \emph{Proc. WWW}, 2001, pp. 285--295, doi: 10.1145/371920.372071.
+\bibitem{zhou} T. Zhou, J. Ren, M. Medo, and Y.-C. Zhang, ``Bipartite network projection and personal recommendation,'' \emph{Phys. Rev. E}, vol. 76, Art. 046115, 2007, doi: 10.1103/PhysRevE.76.046115.
+\bibitem{grover} A. Grover and J. Leskovec, ``node2vec: Scalable feature learning for networks,'' in \emph{Proc. ACM KDD}, 2016, pp. 855--864, doi: 10.1145/2939672.2939754.
+\bibitem{blondel} V. D. Blondel, J.-L. Guillaume, R. Lambiotte, and E. Lefebvre, ``Fast unfolding of communities in large networks,'' \emph{J. Stat. Mech.}, vol. 2008, no. 10, Art. P10008, 2008, doi: 10.1088/1742-5468/2008/10/P10008.
+\bibitem{mlreadme} GroupLens Research, ``MovieLens 1M dataset README,'' University of Minnesota. [Online]. Available: \url{https://files.grouplens.org/datasets/movielens/ml-1m-README.txt}. Accessed: Dec. 7, 2026.
+\end{thebibliography}
+\end{document}

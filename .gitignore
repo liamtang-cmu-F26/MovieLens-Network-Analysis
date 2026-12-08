@@ -19,5 +19,6 @@ outputs/milestone2/final/embedding_cache/
 *_run.log
 node_modules/
 presentation/.build/
+report/.build/
 .chart-data-*/
 
