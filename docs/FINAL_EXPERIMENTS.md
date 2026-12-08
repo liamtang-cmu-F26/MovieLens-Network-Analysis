@@ -143,4 +143,5 @@ Outputs are under `final/pruning_ablation/`: metrics, per-user top tens,
 Full-history visible-only precision is 21.18%, 21.18%, and 21.43%; pruned-minus-full
 precision is +0.25 pp with interval [-0.75, 1.28]. This does not establish an
 improvement. Active movie counts are 3,450, 3,115, and 3,115 respectively.
-`report/` contains the final IEEE report source, figures and reproduction notes.
+The report is a separate deliverable; its documents and build assets are not
+versioned with the code. The saved pruning metrics supply Table II and Figure 5.

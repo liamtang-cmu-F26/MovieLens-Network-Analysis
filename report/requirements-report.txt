@@ -1,2 +1,0 @@
-# Optional automated PDF audit; model/figure dependencies are in ../requirements.txt.
-pypdf>=5,<7

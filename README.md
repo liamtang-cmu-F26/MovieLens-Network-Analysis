@@ -350,7 +350,7 @@ and include the final IEEE report as the separate report deliverable.
 The repository also includes the post-presentation cosine pruning control
 reported in Table II and Figure 5. Its script, 7,704 per-user records, summaries,
 paired intervals, and verification are under `run_pruning_ablation.py` and
-`outputs/milestone2/final/pruning_ablation/`. Reproduction and report checks
+`outputs/milestone2/final/pruning_ablation/`. Reproduction and verification
 are described in the final section below.
 
 ## Movie communities and node2vec graph export
@@ -375,11 +375,7 @@ starting choices. Genre descriptions and modularity are exploratory.
 [Community figure](outputs/milestone2/communities/validation/figure_movie_communities.png)
 and [summary table](outputs/milestone2/communities/validation/community_summary.csv).
 
-## Final report and exploratory pruning comparison
-
-The IEEE report, its editable LaTeX source and figures are documented in
-[report/README.md](report/README.md). The final report PDF is
-`report/output/team_11_final_report.pdf`.
+## Exploratory pruning comparison
 
 Run `python run_pruning_ablation.py` from this directory to reproduce the
 post-presentation graph-support control. It has no command-line parameters:
@@ -390,14 +386,14 @@ same cosine scorer. This is exploratory, not a retuned main model and not a
 node2vec refit. It saves metrics, per-user results, paired intervals and checks
 under `outputs/milestone2/final/pruning_ablation/`.
 
-Run `python report/build_figures.py` to regenerate report figures and numeric
-tables from the saved CSVs; no models are refitted. The original validation
-selection and final-test exports remain unchanged. Package the current commented
-source and documentation with `python package_final_project.py`.
+The output files are `per_user.csv` (7,704 recommendation records), `metrics.csv`
+(aggregate results), `paired_differences.csv` (paired-user intervals), and
+`verification.json` (graph counts and checks). The runner verifies exact
+reproduction of the original full-cosine rankings and equality of both masks
+at full history. These outputs supply the values in Table II and Figure 5 of
+the separately submitted report.
 
-For the optional PDF audit, install `report/requirements-report.txt` and run
-`python report/verify_report.py`. Its `--pdf PATH` option selects an existing
-report PDF (default `report/output/team_11_final_report.pdf`).
-`--log PATH` optionally selects an existing LaTeX log to check build warnings.
-The pruning runner and report figure builder take no command-line parameters.
-See [report/README.md](report/README.md) for LaTeX compilation instructions.
+The original validation selection and final-test exports remain unchanged.
+Generate the code ZIP with `python package_final_project.py`. Report PDFs,
+LaTeX sources, and report-building assets are separate local deliverables and
+are not included in this repository.

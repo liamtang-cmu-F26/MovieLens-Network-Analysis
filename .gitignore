@@ -19,6 +19,7 @@ outputs/milestone2/final/embedding_cache/
 *_run.log
 node_modules/
 presentation/.build/
-report/.build/
+# Final-report documents and build files are kept locally, outside code versioning.
+report/
 .chart-data-*/
 
